@@ -25,6 +25,8 @@ Panel quyết định:
 
 - **12 dược chất**, **2 gene**.
 - Nguồn khuyến nghị: `pypgx==0.27.0`, `recommendation-table.csv` (public).
+- Tên dược chất lấy từ cột `Drug`; CPIC level/guideline lấy từ `cpic-table.csv`.
+- Nhãn `SSRI`/`TCA` do đồ án gán, không có trong bảng pypgx.
 - Đây là panel duy nhất của MVP; panel khác là mở rộng post-MVP.
 
 ## 3. Schema (dự kiến)

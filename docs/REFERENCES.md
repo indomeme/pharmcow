@@ -44,6 +44,45 @@
 
 > Các con số này là quan sát tại 0.27.0, không phải cam kết của upstream. Khi viết đồ án nên ghi: “pypgx 0.27.0, đếm từ wheel ngày 2026-11-05”.
 
+### Nguồn dữ liệu dược chất
+
+Thông tin dược chất trong app lấy **trực tiếp từ các CSV public đi kèm pypgx 0.27.0**, không phải database tự dựng:
+
+| File trong wheel | Nội dung dùng |
+|---|---|
+| `pypgx/api/data/recommendation-table.csv` | Tên dược chất (`Drug`), gene, phenotype, **text khuyến nghị** |
+| `pypgx/api/data/cpic-table.csv` | Gene–drug, `CPICLevel`, `Guideline` URL, `PMID`, `PharmGKBLevel` |
+
+Cột của `recommendation-table.csv`: `Drug, Gene1, Phenotype1, Gene2, Phenotype2, Recommendation` (724 dòng).
+Cột của `cpic-table.csv`: `Gene, Drug, RxNorm, ATC, Guideline, CPICLevel, CPICLevelStatus, PharmGKBLevel, FDALabel, PMID` (518 dòng).
+
+**Panel 12 dược chất trầm cảm** là lựa chọn của đồ án, không phải danh sách có sẵn của pypgx/CPIC:
+
+- Lọc từ 59 dược chất có recommendation.
+- Chọn các thuốc thuộc SSRI/TCA có gene `CYP2D6`/`CYP2C19`.
+- Tên dược chất khớp cột `Drug` của pypgx.
+- Nhãn nhóm `SSRI`/`TCA` do đồ án gán; pypgx không phân nhóm này.
+- CPIC level/guideline lấy từ `cpic-table.csv`.
+
+Cách kiểm tra lại:
+
+```python
+import pypgx
+
+rec = pypgx.load_recommendation_table()
+cpic = pypgx.load_cpic_table()
+print(rec.columns.tolist())
+print(rec["Drug"].nunique())       # 59
+print(cpic["Drug"].nunique())      # 293
+print(rec[rec["Drug"].isin(["citalopram", "amitriptyline"])])
+```
+
+Hoặc đọc trực tiếp file trong package:
+
+```bash
+python -c "import pypgx, pathlib; print(pathlib.Path(pypgx.__file__).parent / 'api' / 'data')"
+```
+
 ---
 
 ## 3. CPIC / PharmGKB / PGx domain
