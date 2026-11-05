@@ -15,6 +15,7 @@ CPIC recommendations → HTML/PDF report, scoped by a drug/gene panel
 - Domain: [`docs/domain/pgx.md`](docs/domain/pgx.md),
   [`docs/domain/vcf-input.md`](docs/domain/vcf-input.md)
 - Panel catalog: [`docs/contracts/panel-catalog.md`](docs/contracts/panel-catalog.md)
+- Nguồn tham khảo: [`docs/REFERENCES.md`](docs/REFERENCES.md)
 - Làm việc với agent: [`AGENTS.md`](AGENTS.md), [`feature_list.json`](feature_list.json),
   [`progress.md`](progress.md), [`session-handoff.md`](session-handoff.md)
 
