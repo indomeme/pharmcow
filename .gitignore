@@ -6,17 +6,49 @@
 .tools/
 __pycache__/
 *.py[cod]
+
+# Test / lint / type-check caches
 .pytest_cache/
 .ruff_cache/
+.mypy_cache/
+.pyright/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
 
-# Local data and generated reports
+# Local data, generated reports, and variant inputs
 data/
+*.vcf
+*.vcf.gz
+*.bcf
+*.tbi
+*.csi
+*.bai
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
 
 # Build artifacts
 dist/
 build/
 *.egg-info/
 
-# Secrets and personal files
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Secrets
 .env
+.env.*
+!.env.example
+
+# Personal files
 *.xlsx
+*.log
