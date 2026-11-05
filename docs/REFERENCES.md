@@ -133,7 +133,7 @@ python -c "import pypgx, pathlib; print(pathlib.Path(pypgx.__file__).parent / 'a
 | PostgreSQL | <https://www.postgresql.org/docs/> | Production option |
 | psycopg 3 | <https://www.psycopg.org/psycopg3/docs/> | Driver Postgres |
 | WeasyPrint | <https://doc.courtbouillon.org/weasyprint/stable/> | HTML → PDF |
-| uv | <https://docs.astral.sh/uv/> | Quản lý môi trường/deps |
+| Pixi | <https://pixi.sh/> | Quản lý môi trường/deps |
 | Ruff | <https://docs.astral.sh/ruff/> | Lint/format |
 | pytest | <https://docs.pytest.org/> | Test |
 | pandas | <https://pandas.pydata.org/docs/> | pypgx dependency; pin <3 |
@@ -242,10 +242,10 @@ python -c "import pypgx, pathlib; print(pathlib.Path(pypgx.__file__).parent / 'a
   url   = {https://docs.sqlalchemy.org/en/20/}
 }
 
-@misc{uv,
-  title = {uv documentation},
+@misc{pixi,
+  title = {Pixi documentation},
   year  = {2026},
-  url   = {https://docs.astral.sh/uv/}
+  url   = {https://pixi.sh/}
 }
 
 @misc{ruff,

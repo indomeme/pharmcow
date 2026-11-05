@@ -23,17 +23,22 @@ done
 
 echo "docs ok"
 
-if [[ -f pyproject.toml ]]; then
-  UV_BIN="${UV:-uv}"
-  if ! command -v "$UV_BIN" >/dev/null 2>&1; then
-    echo "uv not found; set UV=/path/to/uv" >&2
+has_pixi_manifest=false
+if [[ -f pixi.toml ]]; then
+  has_pixi_manifest=true
+elif [[ -f pyproject.toml ]] && grep -q '^\[tool\.pixi' pyproject.toml; then
+  has_pixi_manifest=true
+fi
+
+if [[ "$has_pixi_manifest" == true ]]; then
+  PIXI_BIN="${PIXI:-pixi}"
+  if ! command -v "$PIXI_BIN" >/dev/null 2>&1; then
+    echo "pixi not found; install it or set PIXI=/path/to/pixi" >&2
     exit 1
   fi
-  "$UV_BIN" sync --extra star --extra dev --extra postgres
-  "$UV_BIN" run ruff check .
-  "$UV_BIN" run ruff format --check .
-  "$UV_BIN" run pytest -q
+  "$PIXI_BIN" install
+  "$PIXI_BIN" run check
   echo "code checks ok"
 else
-  echo "code scaffold not initialized yet (F003); skipped uv/ruff/pytest"
+  echo "pixi manifest not initialized yet (F003); skipped pixi/ruff/pytest"
 fi

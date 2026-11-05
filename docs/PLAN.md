@@ -63,7 +63,7 @@ Hệ thống phải hiển thị rõ panel đang dùng, dược chất nào đư
 | Mục tiêu (Excel §3) | Kết quả trong dự án |
 |---|---|
 | 3.1 Kiến thức | PGx cơ bản (star allele, diplotype, phenotype, activity score, CPIC level), VCF/imputation/phasing, GRCh37/38, pypgx, panel dược chất/gene, giới hạn dữ liệu public. |
-| 3.2 Công nghệ | Python 3.12, FastAPI, Jinja2, htmx, SQLite/SQLAlchemy, pypgx 0.27, pysam, bcftools, WeasyPrint, uv, pytest, Git, Docker. |
+| 3.2 Công nghệ | Python 3.12, FastAPI, Jinja2, htmx, SQLite/SQLAlchemy, pypgx 0.27, pysam, bcftools, WeasyPrint, pixi, pytest, Git, Docker. |
 | 3.3 Kỹ năng | Phân tích yêu cầu/scope, thiết kế panel + kiến trúc, ADR, data/API, UI/UX, testing, benchmark, viết tài liệu. |
 | 3.4 Sản phẩm | App local: chọn panel → upload → QC → star calling → CPIC → HTML/PDF; CLI, Dockerfile, fixture, test suite, docs, kết quả đánh giá panel trầm cảm. |
 | 3.5 Vấn đề thực tế | Thay pipeline thủ công bằng luồng tự phục vụ; giới hạn phạm vi theo panel để dễ kiểm chứng; chặn VCF lỗi sớm; tái sử dụng pypgx/CPIC public; hiển thị gene không gọi được và dược chất không đánh giá được. |
@@ -75,10 +75,10 @@ Hệ thống phải hiển thị rõ panel đang dùng, dược chất nào đư
 | WP | Tuần | Nội dung chính | Đầu ra / điều kiện hoàn thành |
 |---|---|---|---|
 | **WP1 — Khảo sát tài liệu** | 1–3 | PGx; CPIC; VCF/imputation/phasing; pypgx; panel dược chất/gene; chốt scope/non-goals | PRD, domain docs; **panel pilot trầm cảm được chốt** |
-| **WP2 — Nghiên cứu công nghệ** | 4–5 | FastAPI/htmx; SQLite; pypgx API/CLI; pysam/bcftools; WeasyPrint; uv/Docker; spike trên 2 gene panel | ADR pypgx public + phased-only; `star.csv` cho 2 gene từ VCF mẫu |
+| **WP2 — Nghiên cứu công nghệ** | 4–5 | FastAPI/htmx; SQLite; pypgx API/CLI; pysam/bcftools; WeasyPrint; pixi/Docker; spike trên 2 gene panel | ADR pypgx public + phased-only; `star.csv` cho 2 gene từ VCF mẫu |
 | **WP3 — Phân tích và thiết kế** | 6–7 | Use case; kiến trúc; data model; contract panel/`star.csv`/report; QC; wireframe | Architecture, 3–4 ADR, contracts (gồm `panel-catalog.md`), schema DB |
 | **WP4 — Lập trình** | 8–13 | Panel config; QC; pypgx adapter; CPIC mapping; report HTML/PDF; UI htmx; CLI; Docker | End-to-end panel trầm cảm cho 1–2 mẫu; demo tăng dần |
-| **WP5 — Kiểm thử và đánh giá** | 14–17 | Unit/E2E; benchmark panel; case lỗi; layout PDF; docs/thesis/demo | `make check` green; benchmark + ảnh chụp; draft thesis + demo |
+| **WP5 — Kiểm thử và đánh giá** | 14–17 | Unit/E2E; benchmark panel; case lỗi; layout PDF; docs/thesis/demo | `pixi run check` green; benchmark + ảnh chụp; draft thesis + demo |
 
 ### Milestones
 - **M1 (cuối WP1):** chốt scope + panel pilot.
@@ -95,7 +95,7 @@ Hệ thống phải hiển thị rõ panel đang dùng, dược chất nào đư
 |---|---|
 | Docs | PRD, domain notes, panel catalog, kiến trúc + ADR, data contract, testing, runbook, task spec |
 | Code | FastAPI app, background job runner, panel config, pypgx adapter, CPIC mapping, report renderer, UI htmx, CLI |
-| Chất lượng | Unit/E2E test, fixture mẫu, lint/format (`ruff`), `make check` |
+| Chất lượng | Unit/E2E test, fixture mẫu, lint/format (`ruff`), `pixi run check` |
 | Vận hành | `Dockerfile`, `.env.example`, tài liệu chuyển SQLite → Postgres |
 | Thesis | Báo cáo, kết quả đánh giá panel trầm cảm, kịch bản demo |
 
@@ -148,6 +148,6 @@ Hệ thống phải hiển thị rõ panel đang dùng, dược chất nào đư
 
 - Scope panel trầm cảm ở §2 được bàn giao; non-goals được tôn trọng.
 - End-to-end panel trầm cảm chạy với VCF phased mẫu.
-- `make check` green; benchmark và case lỗi được ghi lại.
+- `pixi run check` green; benchmark và case lỗi được ghi lại.
 - README/runbook đủ để người khác chạy local.
 - Report ghi rõ panel, dược chất, gene không gọi được và disclaimer nghiên cứu.

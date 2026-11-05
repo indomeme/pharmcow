@@ -25,4 +25,4 @@ CPIC recommendations → HTML/PDF report, scoped by a drug/gene panel
 ./init.sh
 ```
 
-Khi có code (sau F003), `init.sh` sẽ chạy `uv sync`, `ruff` và `pytest`.
+Khi có code (sau F003), `init.sh` sẽ chạy `pixi install` và task `pixi run check` (`ruff` + `pytest`).

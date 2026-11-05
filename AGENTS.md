@@ -7,7 +7,7 @@ Hướng dẫn làm việc cho coding agent. Đọc file này trước, sau đó
 - **Giai đoạn:** docs (WP1 đã xong).
 - **Active feature:** `F002` — kiến trúc, ADR và data contracts (xem `feature_list.json`).
 - **MVP theo panel:** pilot `antidepressants` — 12 dược chất, gene `CYP2D6` + `CYP2C19`.
-- **Chưa có code.** `pyproject.toml`, `src/`, `tests/` sẽ được tạo ở `F003`.
+- **Chưa có code.** `pixi.toml`, `src/`, `tests/` sẽ được tạo ở `F003`.
 - **Không commit** file Excel/DATN, VCF, PDF, `data/`.
 
 ## 1. Đọc gì trước
@@ -42,20 +42,20 @@ Không cần đọc toàn bộ repo trước khi bắt đầu; đọc đúng fea
 Hiện tại:
 
 ```bash
-./init.sh        # kiểm tra docs; nếu có code thì sync + lint + test
+./init.sh        # kiểm tra docs; nếu có pixi.toml thì pixi install + check
 ```
 
 Sau khi có scaffold (F003), các lệnh dự kiến:
 
 ```bash
-make setup
-make serve
-make test
-make lint
-make check       # lint + format check + pytest (bắt buộc trước khi báo done)
+pixi install
+pixi run serve
+pixi run test
+pixi run lint
+pixi run check   # lint + format check + pytest (bắt buộc trước khi báo done)
 ```
 
-Không tự bịa lệnh mới; nếu thiếu target, cập nhật `Makefile` + `AGENTS.md`.
+`F003` phải định nghĩa task `check` trong `pixi.toml`. Không tự bịa lệnh mới; nếu thiếu task, cập nhật `pixi.toml` + `AGENTS.md`.
 
 ## 4. Cấu trúc repo (dự kiến)
 
@@ -66,6 +66,8 @@ feature_list.json
 progress.md
 session-handoff.md
 init.sh
+pixi.toml
+pixi.lock
 docs/
   PLAN.md
   product/prd.md
@@ -87,7 +89,7 @@ data/                  # local only, gitignored
 2. Nếu feature cần docs/contract chưa có, viết docs trước (đúng thứ tự WP).
 3. Chỉ implement feature đang active; việc ngoài scope ghi vào `progress.md`, không làm.
 4. Viết/cập nhật test cho cả happy path và failure path.
-5. Chạy `./init.sh` (hoặc `make check` khi có) — phải xanh.
+5. Chạy `./init.sh` (hoặc `pixi run check` khi có) — phải xanh.
 6. Ghi evidence vào `progress.md`: lệnh đã chạy + kết quả.
 7. Cập nhật `feature_list.json` status, `progress.md`, `session-handoff.md`.
 8. Commit theo conventional commits (`feat:`, `fix:`, `docs:`, `test:`, `chore:`).
@@ -98,7 +100,7 @@ Một feature chỉ được coi là xong khi:
 
 - Acceptance criteria trong `feature_list.json` đạt.
 - Có test cho case lỗi quan trọng (unphased, missing, indeterminate…).
-- `./init.sh` / `make check` pass.
+- `./init.sh` / `pixi run check` pass.
 - Docs/contracts cập nhật nếu interface thay đổi.
 - `progress.md` có evidence; `session-handoff.md` có bước tiếp theo.
 - Không có file dữ liệu/secret bị commit.
@@ -109,7 +111,7 @@ Một feature chỉ được coi là xong khi:
 - Không chạy lệnh xóa/format toàn repo khi chưa xác nhận.
 - Không cài dependency mới mà không ghi lý do vào `progress.md`.
 - Không commit `.xlsx`, `data/`, `.venv`, cache.
-- Nếu bị chặn bởi môi trường (ví dụ `uv` lỗi snap), ghi lại và dùng đường thay thế đã thống nhất, không tự ý đổi toolchain.
+- Nếu bị chặn bởi môi trường (ví dụ thiếu `pixi`), ghi lại và dùng đường thay thế đã thống nhất, không tự ý đổi toolchain.
 
 ## 8. Câu hỏi mở (chờ chốt)
 

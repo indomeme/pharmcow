@@ -48,13 +48,13 @@
         "F002"
       ],
       "acceptance": [
-        "uv project with Python 3.12 and pinned deps",
+        "pixi.toml + pixi.lock with Python 3.12 and pinned deps",
         "GET /healthz returns ok",
         "SQLite DB initializes; ruff + pytest pass",
-        "make setup/serve/test/check work"
+        "pixi tasks setup/serve/test/check work"
       ],
       "verify": [
-        "make check"
+        "pixi run check"
       ],
       "evidence": ""
     },
@@ -72,7 +72,7 @@
         "Unit tests cover each rejection case"
       ],
       "verify": [
-        "make check"
+        "pixi run check"
       ],
       "evidence": ""
     },
@@ -91,8 +91,8 @@
         "Smoke test records command and output"
       ],
       "verify": [
-        "make check",
-        "make smoke"
+        "pixi run check",
+        "pixi run smoke"
       ],
       "evidence": ""
     },
@@ -111,8 +111,8 @@
         "Panel run on one sample is timed and recorded"
       ],
       "verify": [
-        "make check",
-        "make benchmark"
+        "pixi run check",
+        "pixi run benchmark"
       ],
       "evidence": ""
     },
@@ -130,7 +130,7 @@
         "No invented recommendation when no row matches"
       ],
       "verify": [
-        "make check"
+        "pixi run check"
       ],
       "evidence": ""
     },
@@ -149,8 +149,8 @@
         "PDF is A4 with page numbers and no split rows"
       ],
       "verify": [
-        "make check",
-        "make report"
+        "pixi run check",
+        "pixi run report"
       ],
       "evidence": ""
     },
@@ -169,8 +169,8 @@
         "Report viewer links to HTML/PDF"
       ],
       "verify": [
-        "make check",
-        "make smoke-ui"
+        "pixi run check",
+        "pixi run smoke-ui"
       ],
       "evidence": ""
     },
@@ -183,12 +183,12 @@
         "F009"
       ],
       "acceptance": [
-        "Ruff + pytest green; Makefile check target",
+        "Ruff + pytest green; pixi check task",
         "Dockerfile builds and runs locally",
         "SQLite -> Postgres switch works via env"
       ],
       "verify": [
-        "make check",
+        "pixi run check",
         "docker build ."
       ],
       "evidence": ""
@@ -209,8 +209,8 @@
         "Performance and report length are measured; scope decision recorded in ADR"
       ],
       "verify": [
-        "make check",
-        "make benchmark"
+        "pixi run check",
+        "pixi run benchmark"
       ],
       "evidence": ""
     }

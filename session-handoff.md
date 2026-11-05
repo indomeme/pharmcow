@@ -6,7 +6,7 @@
 - Scope đã chốt theo **panel dược chất**; MVP = panel `antidepressants`
   (12 dược chất, gene `CYP2D6` + `CYP2C19`).
 - `F002` đang active: architecture/ADRs/contracts còn lại.
-- Chưa có code/`pyproject.toml`.
+- Chưa có code/`pixi.toml`.
 
 ## Đã hoàn thành trong phiên
 
@@ -28,7 +28,7 @@
 ./init.sh
 ```
 
-Kết quả: `docs ok`; bỏ qua `uv/ruff/pytest` vì chưa có `pyproject.toml`.
+Kết quả: `docs ok`; bỏ qua `pixi/ruff/pytest` vì chưa có `pixi.toml`.
 
 ## Blocker / câu hỏi mở
 

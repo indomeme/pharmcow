@@ -1,9 +1,6 @@
-# Python / uv
+# Python / pixi
 .venv/
-.uv-cache/
-.uv-python/
-.uv-python-cache/
-.tools/
+.pixi/
 __pycache__/
 *.py[cod]
 
