@@ -1,0 +1,129 @@
+# AGENTS.md — PharmCOW
+
+Hướng dẫn làm việc cho coding agent. Đọc file này trước, sau đó đọc đúng docs được liệt kê.
+
+## 0. Trạng thái hiện tại
+
+- **Giai đoạn:** docs (WP1 đã xong).
+- **Active feature:** `F002` — kiến trúc, ADR và data contracts (xem `feature_list.json`).
+- **Chưa có code.** `pyproject.toml`, `src/`, `tests/` sẽ được tạo ở `F003`.
+- **Không commit** file Excel/DATN, VCF, PDF, `data/`.
+
+## 1. Đọc gì trước
+
+Theo thứ tự:
+
+1. `docs/PLAN.md` — scope, 5 work package, milestone, non-goals.
+2. `docs/product/prd.md` — yêu cầu, use case, acceptance, error codes.
+3. `docs/domain/pgx.md` — star allele, phenotype, CPIC, pypgx, giới hạn.
+4. `docs/domain/vcf-input.md` — điều kiện VCF đầu vào, QC gate.
+5. `feature_list.json` + `progress.md` — đang làm gì.
+6. `session-handoff.md` — bàn giao phiên trước (nếu có).
+
+Không cần đọc toàn bộ repo trước khi bắt đầu; đọc đúng feature đang active.
+
+## 2. Nguyên tắc bất biến (không tự ý thay đổi)
+
+- Chỉ nhận **VCF bgzip + index, fully phased, không missing**, GRCh37/GRCh38.
+- Star calling dùng **pypgx 0.27.0 public**; không chuyển sang fork VN nếu chưa có ADR mới.
+- Pin `pandas<3` (pypgx 0.27 lỗi với pandas 3).
+- **Không** thêm HLA, CNV/SV, auth/multi-tenant trong MVP; muốn thêm phải có ADR.
+- **Không dùng cho lâm sàng.** Mọi report/UI phải có disclaimer research/education.
+- Không dùng dữ liệu bệnh nhân thật; không commit VCF/PDF/Excel/DATN.
+- Không đổi các contract `star.csv`, report JSON, error code mà không cập nhật docs + tests.
+- Không thêm dependency lớn (Java, Beagle, panel 1KGP, DB mới) nếu chưa thảo luận.
+- Không force-push, không xóa dữ liệu, không đổi remote nếu chưa được yêu cầu.
+
+## 3. Lệnh
+
+Hiện tại:
+
+```bash
+./init.sh        # kiểm tra docs; nếu có code thì sync + lint + test
+```
+
+Sau khi có scaffold (F003), các lệnh dự kiến:
+
+```bash
+make setup
+make serve
+make test
+make lint
+make check       # lint + format check + pytest (bắt buộc trước khi báo done)
+```
+
+Không tự bịa lệnh mới; nếu thiếu target, cập nhật `Makefile` + `AGENTS.md`.
+
+## 4. Cấu trúc repo (dự kiến)
+
+```
+AGENTS.md
+CLAUDE.md
+feature_list.json
+progress.md
+session-handoff.md
+init.sh
+docs/
+  PLAN.md
+  product/prd.md
+  domain/pgx.md
+  domain/vcf-input.md
+  architecture/        # (F002)
+  contracts/           # (F002)
+  engineering/         # (F002/F010)
+  tasks/               # (F003+)
+src/pharmcow/          # (F003+)
+tests/                 # (F003+)
+data/                  # local only, gitignored
+```
+
+## 5. Workflow cho mỗi task
+
+1. Đọc `progress.md` + feature active trong `feature_list.json`.
+2. Nếu feature cần docs/contract chưa có, viết docs trước (đúng thứ tự WP).
+3. Chỉ implement feature đang active; việc ngoài scope ghi vào `progress.md`, không làm.
+4. Viết/cập nhật test cho cả happy path và failure path.
+5. Chạy `./init.sh` (hoặc `make check` khi có) — phải xanh.
+6. Ghi evidence vào `progress.md`: lệnh đã chạy + kết quả.
+7. Cập nhật `feature_list.json` status, `progress.md`, `session-handoff.md`.
+8. Commit theo conventional commits (`feat:`, `fix:`, `docs:`, `test:`, `chore:`).
+
+## 6. Definition of done
+
+Một feature chỉ được coi là xong khi:
+
+- Acceptance criteria trong `feature_list.json` đạt.
+- Có test cho case lỗi quan trọng (unphased, missing, indeterminate…).
+- `./init.sh` / `make check` pass.
+- Docs/contracts cập nhật nếu interface thay đổi.
+- `progress.md` có evidence; `session-handoff.md` có bước tiếp theo.
+- Không có file dữ liệu/secret bị commit.
+
+## 7. Guardrails khi dùng tool
+
+- Không sửa `docs/PLAN.md`/PRD để hợp thức hóa code sai; nếu scope đổi, ghi rõ lý do + ADR.
+- Không chạy lệnh xóa/format toàn repo khi chưa xác nhận.
+- Không cài dependency mới mà không ghi lý do vào `progress.md`.
+- Không commit `.xlsx`, `data/`, `.venv`, cache.
+- Nếu bị chặn bởi môi trường (ví dụ `uv` lỗi snap), ghi lại và dùng đường thay thế đã thống nhất, không tự ý đổi toolchain.
+
+## 8. Câu hỏi mở (chờ chốt)
+
+1. MVP có filter report theo CPIC level không?
+2. Lưu lịch sử run lâu dài hay xóa sau khi tải PDF?
+3. UI chỉ 1 sample/lần hay hiển thị nhiều sample trong 1 VCF?
+4. Có cần phân biệt lý do “not callable” (thiếu marker vs indeterminate) không?
+
+Nếu câu trả lời ảnh hưởng contract/UI, ghi vào `progress.md` trước khi code.
+
+## 9. Bàn giao cuối phiên
+
+Cập nhật `session-handoff.md`:
+
+- Đang ở feature nào, đã xong gì.
+- File đã thêm/sửa.
+- Lệnh đã chạy + kết quả.
+- Việc tiếp theo (1–3 bước cụ thể).
+- Blocker/câu hỏi mở.
+
+Mục tiêu: phiên sau đọc `AGENTS.md` + `progress.md` + `session-handoff.md` là làm tiếp được ngay, không cần chat history.

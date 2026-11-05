@@ -1,0 +1,149 @@
+{
+  "active": "F002",
+  "updated": "session-01",
+  "features": [
+    {
+      "id": "F001",
+      "wp": "WP1",
+      "title": "WP1 docs: plan, PRD, PGx domain, VCF input contract",
+      "status": "done",
+      "depends_on": [],
+      "acceptance": [
+        "docs/PLAN.md describes scope, 5 WPs, milestones, metrics, risks",
+        "docs/product/prd.md defines use cases, FR/NFR, acceptance, non-goals",
+        "docs/domain/pgx.md explains star allele, phenotype, CPIC, pypgx, limits",
+        "docs/domain/vcf-input.md defines phased/indexed input and QC errors"
+      ],
+      "verify": ["./init.sh"],
+      "evidence": "docs/ committed; see progress.md"
+    },
+    {
+      "id": "F002",
+      "wp": "WP2/WP3",
+      "title": "Architecture overview, ADRs, and data contracts",
+      "status": "in_progress",
+      "depends_on": ["F001"],
+      "acceptance": [
+        "docs/architecture/overview.md shows upload -> QC -> pypgx -> CPIC -> report flow",
+        "3-4 short ADRs: public pypgx/phased-only, process model, storage, reporting",
+        "docs/contracts/star-csv.md, report-json.md, database.md exist",
+        "docs/engineering/testing.md and runbook.md exist"
+      ],
+      "verify": ["./init.sh"],
+      "evidence": ""
+    },
+    {
+      "id": "F003",
+      "wp": "WP4",
+      "title": "Scaffold FastAPI + SQLite + health endpoint",
+      "status": "pending",
+      "depends_on": ["F002"],
+      "acceptance": [
+        "uv project with Python 3.12 and pinned deps",
+        "GET /healthz returns ok",
+        "SQLite DB initializes; ruff + pytest pass",
+        "make setup/serve/test/check work"
+      ],
+      "verify": ["make check"],
+      "evidence": ""
+    },
+    {
+      "id": "F004",
+      "wp": "WP4",
+      "title": "VCF upload and QC gate",
+      "status": "pending",
+      "depends_on": ["F003"],
+      "acceptance": [
+        "Upload accepts .vcf.gz and optional .tbi/.csi",
+        "Rejects unphased, missing, no index, unknown assembly with clear codes",
+        "Unit tests cover each rejection case"
+      ],
+      "verify": ["make check"],
+      "evidence": ""
+    },
+    {
+      "id": "F005",
+      "wp": "WP4",
+      "title": "pypgx adapter and parser for one gene",
+      "status": "pending",
+      "depends_on": ["F003", "F004"],
+      "acceptance": [
+        "Runs pypgx for one gene on a phased fixture",
+        "Parses results.zip into star.csv with genotype and phenotype",
+        "Smoke test records command and output"
+      ],
+      "verify": ["make check", "make smoke"],
+      "evidence": ""
+    },
+    {
+      "id": "F006",
+      "wp": "WP4",
+      "title": "Run all 58 genes and benchmark",
+      "status": "pending",
+      "depends_on": ["F005"],
+      "acceptance": [
+        "All 58 genes attempted; failed genes visible as not callable",
+        "58-gene run on one sample completes and is timed",
+        "No silent drop of gene failures"
+      ],
+      "verify": ["make check", "make benchmark"],
+      "evidence": ""
+    },
+    {
+      "id": "F007",
+      "wp": "WP4",
+      "title": "CPIC recommendation mapping",
+      "status": "pending",
+      "depends_on": ["F005"],
+      "acceptance": [
+        "Maps phenotype to pypgx recommendation table",
+        "Includes CPIC level and guideline link",
+        "No invented recommendation when no row matches"
+      ],
+      "verify": ["make check"],
+      "evidence": ""
+    },
+    {
+      "id": "F008",
+      "wp": "WP4",
+      "title": "Report data, HTML and PDF",
+      "status": "pending",
+      "depends_on": ["F006", "F007"],
+      "acceptance": [
+        "Report shows gene table, drug table grouped by CPIC level, limitations",
+        "HTML and PDF render from the same data",
+        "PDF is A4 with page numbers and no split rows"
+      ],
+      "verify": ["make check", "make report"],
+      "evidence": ""
+    },
+    {
+      "id": "F009",
+      "wp": "WP4",
+      "title": "htmx UI: upload, progress, report viewer",
+      "status": "pending",
+      "depends_on": ["F008"],
+      "acceptance": [
+        "Upload page with drag-and-drop and validation",
+        "Run page shows stage timeline and errors",
+        "Report viewer links to HTML/PDF"
+      ],
+      "verify": ["make check", "make smoke-ui"],
+      "evidence": ""
+    },
+    {
+      "id": "F010",
+      "wp": "WP5",
+      "title": "Tests, lint, Docker and Postgres switch docs",
+      "status": "pending",
+      "depends_on": ["F009"],
+      "acceptance": [
+        "Ruff + pytest green; Makefile check target",
+        "Dockerfile builds and runs locally",
+        "SQLite -> Postgres switch works via env"
+      ],
+      "verify": ["make check", "docker build ."],
+      "evidence": ""
+    }
+  ]
+}

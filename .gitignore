@@ -1,0 +1,22 @@
+# Python / uv
+.venv/
+.uv-cache/
+.uv-python/
+.uv-python-cache/
+.tools/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Local data and generated reports
+data/
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
+
+# Secrets and personal files
+.env
+*.xlsx
