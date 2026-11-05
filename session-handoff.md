@@ -18,7 +18,7 @@
 
 ## Việc tiếp theo
 
-1. Viết `docs/architecture/overview.md` + 3–4 ADR ngắn.
+1. Viết 3–4 ADR ngắn trong `docs/architecture/adr/`.
 2. Viết `docs/contracts/star-csv.md`, `report-json.md`, `database.md`.
 3. Viết `docs/engineering/testing.md`, `runbook.md`.
 4. Chuyển `F002` → `done`, mở `F003` (scaffold FastAPI + SQLite + `/healthz`).

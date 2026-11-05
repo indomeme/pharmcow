@@ -20,6 +20,8 @@ MVP chạy theo **panel** thay vì toàn bộ 58 gene:
 
 ## Đã xong
 
+- `docs/architecture/overview.md`: cấu trúc codebase MVP, module boundaries, API, DB schema.
+
 - `docs/PLAN.md` v0.2: scope panel, WP, milestone, metrics, risks.
 - `docs/product/prd.md` v0.2: panel selection, FR, acceptance, error codes.
 - `docs/domain/pgx.md`: thêm §5.1 Panel dược chất.
@@ -31,11 +33,10 @@ MVP chạy theo **panel** thay vì toàn bộ 58 gene:
 
 ## Tiếp theo
 
-1. `docs/architecture/overview.md` — luồng panel → QC → pypgx → CPIC → report.
-2. `docs/architecture/adr/0001..0004.md`.
-3. `docs/contracts/star-csv.md`, `report-json.md`, `database.md`.
-4. `docs/engineering/testing.md`, `runbook.md`.
-5. Chuyển `F002` → `done`; mở `F003`.
+1. `docs/architecture/adr/0001..0004.md` — public pypgx/phased-only, process model, storage, report.
+2. `docs/contracts/star-csv.md`, `report-json.md`, `database.md`.
+3. `docs/engineering/testing.md`, `runbook.md`.
+4. Chuyển `F002` → `done`; mở `F003`.
 
 ## Evidence
 
