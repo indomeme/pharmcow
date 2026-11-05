@@ -1,0 +1,42 @@
+[workspace]
+name = "pharmcow"
+version = "0.1.0"
+description = "Personal panel-based pharmacogenomics report generator"
+channels = ["conda-forge", "bioconda"]
+platforms = ["linux-64"]
+
+[dependencies]
+python = "==3.12.16"
+pip = "*"
+fastapi = ">=0.115,<1"
+uvicorn = ">=0.30,<1"
+jinja2 = ">=3.1,<4"
+python-multipart = ">=0.0.9,<1"
+sqlalchemy = ">=2.0,<3"
+pydantic-settings = ">=2.4,<3"
+bcftools = ">=1.20,<2"
+weasyprint = ">=69,<71"
+psycopg = ">=3.2,<4"
+fonts-conda-ecosystem = "*"
+ruff = ">=0.6,<1"
+pytest = ">=8,<10"
+httpx = ">=0.27,<1"
+
+[pypi-dependencies]
+pysam = ">=0.22,<1"
+pypgx = "==0.27.0"
+pandas = ">=2.2,<3"
+
+[activation.env]
+PYTHONPATH = "src"
+MPLCONFIGDIR = ".pixi/cache/matplotlib"
+JOBLIB_TEMP_FOLDER = ".pixi/cache/joblib"
+XDG_CACHE_HOME = ".pixi/cache"
+
+[tasks]
+serve = "uvicorn pharmcow.api.app:app --reload --host 127.0.0.1 --port 8000"
+test = "pytest -q"
+lint = "ruff check ."
+format = "ruff format ."
+check = "ruff check . && ruff format --check . && pytest -q"
+selftest = "pharmcow selftest"

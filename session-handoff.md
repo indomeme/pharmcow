@@ -6,7 +6,8 @@
 - Scope đã chốt theo **panel dược chất**; MVP = panel `antidepressants`
   (12 dược chất, gene `CYP2D6` + `CYP2C19`).
 - `F002` đang active: architecture/ADRs/contracts còn lại.
-- Chưa có code/`pixi.toml`.
+- Env: Python 3.12.16, pypgx 0.27.0, pandas 2.3.3, pysam 0.24.1, bcftools 1.25.
+- `pixi.toml`/`pixi.lock` đã có, env đã cài; chưa có `src/`/`tests/`.
 
 ## Đã hoàn thành trong phiên
 
@@ -28,7 +29,7 @@
 ./init.sh
 ```
 
-Kết quả: `docs ok`; bỏ qua `pixi/ruff/pytest` vì chưa có `pixi.toml`.
+Kết quả: `docs ok`; `pixi env ready`; bỏ qua `pixi run check` vì chưa có `src/`/`tests/`.
 
 ## Blocker / câu hỏi mở
 

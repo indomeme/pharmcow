@@ -1,7 +1,7 @@
 # Progress
 
 - **Session:** 02
-- **Phase:** docs — WP1 xong; chốt scope theo panel dược chất
+- **Phase:** docs + env — WP1 xong; pixi env đã cài (Python 3.12.16)
 - **Active feature:** `F002` (xem `feature_list.json`)
 
 ## Quyết định mới
@@ -27,6 +27,7 @@ MVP chạy theo **panel** thay vì toàn bộ 58 gene:
 - `docs/contracts/panel-catalog.md`: schema CSV + 12 dòng pilot.
 - `feature_list.json`, `AGENTS.md`, `README.md`, `docs/README.md` cập nhật theo panel.
 - Harness: `AGENTS.md`, `CLAUDE.md`, `init.sh`, `progress.md`, `session-handoff.md`.
+- `pixi.toml` + `pixi.lock`: Python 3.12.16, pypgx 0.27.0, pandas 2.3.3, pysam, bcftools, FastAPI, WeasyPrint, Ruff, pytest.
 
 ## Tiếp theo
 
@@ -38,7 +39,8 @@ MVP chạy theo **panel** thay vì toàn bộ 58 gene:
 
 ## Evidence
 
-- `./init.sh` → docs ok, code scaffold chưa có.
+- `./init.sh` → docs ok; `pixi env ready`; code scaffold chưa có.
+- `pixi run python --version` → 3.12.16; pypgx tables 724/518; pandas 2.3.3.
 - Panel catalog có 12 dòng; gene union = `CYP2D6`, `CYP2C19`.
 - Chưa có benchmark code vì F003 chưa bắt đầu.
 

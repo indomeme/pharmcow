@@ -8,7 +8,7 @@ CPIC recommendations → HTML/PDF report, scoped by a drug/gene panel
 
 ## Trạng thái
 
-Đang ở giai đoạn **docs** (WP1 xong). Chưa có code.
+Đang ở giai đoạn **docs** (WP1 xong). Chưa có code; môi trường pixi đã sẵn sàng (Python 3.12.16).
 
 - Kế hoạch: [`docs/PLAN.md`](docs/PLAN.md)
 - PRD: [`docs/product/prd.md`](docs/product/prd.md)
@@ -19,10 +19,21 @@ CPIC recommendations → HTML/PDF report, scoped by a drug/gene panel
 - Làm việc với agent: [`AGENTS.md`](AGENTS.md), [`feature_list.json`](feature_list.json),
   [`progress.md`](progress.md), [`session-handoff.md`](session-handoff.md)
 
-## Kiểm tra nhanh
+## Môi trường
+
+- Python **3.12.16** (pin trong `pixi.toml`).
+- `pixi.lock` đã khóa dependency.
+- `pixi run check` = `ruff check` + `ruff format --check` + `pytest`.
+
+```bash
+pixi install
+pixi run check
+```
+
+Hoặc dùng wrapper:
 
 ```bash
 ./init.sh
 ```
 
-Khi có code (sau F003), `init.sh` sẽ chạy `pixi install` và task `pixi run check` (`ruff` + `pytest`).
+Hiện `init.sh` chỉ chạy `pixi install` vì chưa có `src/`/`tests/`; khi F003 xong sẽ chạy `pixi run check`.

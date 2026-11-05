@@ -7,7 +7,7 @@ Hướng dẫn làm việc cho coding agent. Đọc file này trước, sau đó
 - **Giai đoạn:** docs (WP1 đã xong).
 - **Active feature:** `F002` — kiến trúc, ADR và data contracts (xem `feature_list.json`).
 - **MVP theo panel:** pilot `antidepressants` — 12 dược chất, gene `CYP2D6` + `CYP2C19`.
-- **Chưa có code.** `pixi.toml`, `src/`, `tests/` sẽ được tạo ở `F003`.
+- **Chưa có code.** `pixi.toml`/`pixi.lock` đã có (Python 3.12.16); `src/`, `tests/` sẽ được tạo ở `F003`.
 - **Không commit** file Excel/DATN, VCF, PDF, `data/`.
 
 ## 1. Đọc gì trước
@@ -29,7 +29,7 @@ Không cần đọc toàn bộ repo trước khi bắt đầu; đọc đúng fea
 - MVP chạy theo **panel** (pilot: antidepressants, 12 dược chất, 2 gene); không chạy toàn bộ 58 gene mặc định.
 - Chỉ nhận **VCF bgzip + index, fully phased, không missing**, GRCh37/GRCh38.
 - Star calling dùng **pypgx 0.27.0 public**; không chuyển sang fork VN nếu chưa có ADR mới.
-- Pin `pandas<3` (pypgx 0.27 lỗi với pandas 3).
+- Pin `pandas<3` (pypgx 0.27 lỗi với pandas 3) và Python `3.12.16` trong `pixi.toml`; không đổi nếu chưa chạy lại toàn bộ test.
 - **Không** thêm HLA, CNV/SV, auth/multi-tenant trong MVP; muốn thêm phải có ADR.
 - **Không dùng cho lâm sàng.** Mọi report/UI phải có disclaimer research/education.
 - Không dùng dữ liệu bệnh nhân thật; không commit VCF/PDF/Excel/DATN.
@@ -55,7 +55,7 @@ pixi run lint
 pixi run check   # lint + format check + pytest (bắt buộc trước khi báo done)
 ```
 
-`F003` phải định nghĩa task `check` trong `pixi.toml`. Không tự bịa lệnh mới; nếu thiếu task, cập nhật `pixi.toml` + `AGENTS.md`.
+Task `check` đã có trong `pixi.toml`; `F003` phải đảm bảo `pixi run check` chạy được khi có code. Không tự bịa lệnh mới; nếu thiếu task, cập nhật `pixi.toml` + `AGENTS.md`.
 
 ## 4. Cấu trúc repo (dự kiến)
 

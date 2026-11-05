@@ -32,13 +32,18 @@ fi
 
 if [[ "$has_pixi_manifest" == true ]]; then
   PIXI_BIN="${PIXI:-pixi}"
+  export PIXI_CACHE_DIR="${PIXI_CACHE_DIR:-$PWD/.pixi-cache}"
   if ! command -v "$PIXI_BIN" >/dev/null 2>&1; then
     echo "pixi not found; install it or set PIXI=/path/to/pixi" >&2
     exit 1
   fi
   "$PIXI_BIN" install
-  "$PIXI_BIN" run check
-  echo "code checks ok"
+  if [[ -d src || -d tests ]]; then
+    "$PIXI_BIN" run check
+    echo "code checks ok"
+  else
+    echo "pixi env ready; code not scaffolded yet (F003)"
+  fi
 else
   echo "pixi manifest not initialized yet (F003); skipped pixi/ruff/pytest"
 fi

@@ -63,7 +63,7 @@ Hệ thống phải hiển thị rõ panel đang dùng, dược chất nào đư
 | Mục tiêu (Excel §3) | Kết quả trong dự án |
 |---|---|
 | 3.1 Kiến thức | PGx cơ bản (star allele, diplotype, phenotype, activity score, CPIC level), VCF/imputation/phasing, GRCh37/38, pypgx, panel dược chất/gene, giới hạn dữ liệu public. |
-| 3.2 Công nghệ | Python 3.12, FastAPI, Jinja2, htmx, SQLite/SQLAlchemy, pypgx 0.27, pysam, bcftools, WeasyPrint, pixi, pytest, Git, Docker. |
+| 3.2 Công nghệ | Python 3.12.16 (pinned), FastAPI, Jinja2, htmx, SQLite/SQLAlchemy, pypgx 0.27, pysam, bcftools, WeasyPrint, pixi, pytest, Git, Docker. |
 | 3.3 Kỹ năng | Phân tích yêu cầu/scope, thiết kế panel + kiến trúc, ADR, data/API, UI/UX, testing, benchmark, viết tài liệu. |
 | 3.4 Sản phẩm | App local: chọn panel → upload → QC → star calling → CPIC → HTML/PDF; CLI, Dockerfile, fixture, test suite, docs, kết quả đánh giá panel trầm cảm. |
 | 3.5 Vấn đề thực tế | Thay pipeline thủ công bằng luồng tự phục vụ; giới hạn phạm vi theo panel để dễ kiểm chứng; chặn VCF lỗi sớm; tái sử dụng pypgx/CPIC public; hiển thị gene không gọi được và dược chất không đánh giá được. |

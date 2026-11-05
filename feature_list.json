@@ -48,10 +48,10 @@
         "F002"
       ],
       "acceptance": [
-        "pixi.toml + pixi.lock with Python 3.12 and pinned deps",
+        "pixi.toml + pixi.lock with Python 3.12.16 and pinned deps",
         "GET /healthz returns ok",
         "SQLite DB initializes; ruff + pytest pass",
-        "pixi tasks setup/serve/test/check work"
+        "pixi install + tasks serve/test/lint/check work"
       ],
       "verify": [
         "pixi run check"

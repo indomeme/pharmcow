@@ -1,6 +1,7 @@
 # Python / pixi
 .venv/
 .pixi/
+.pixi-cache/
 __pycache__/
 *.py[cod]
 
