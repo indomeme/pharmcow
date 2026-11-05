@@ -131,7 +131,9 @@ bcftools norm -m- -f reference.fa -Oz -o normalized.vcf.gz sample.vcf.gz
 | Missing | không có `./.` | có → `INPUT_MISSING` |
 | Có biến thể | `bcftools view -H \| head` | rỗng → `INPUT_EMPTY` |
 
-Các check này chạy **trước** khi gọi pypgx để tránh tốn 1–4 phút vô ích.
+Các check này chạy **trước** khi gọi pypgx để tránh tốn thời gian vô ích.
+
+Lưu ý: marker coverage / gene không gọi được được đánh giá theo **gene của panel** (MVP: CYP2D6, CYP2C19), không phải toàn bộ 58 gene. VCF vẫn phải phased/indexed trên toàn file.
 
 ## 9. Ví dụ hợp lệ / không hợp lệ
 

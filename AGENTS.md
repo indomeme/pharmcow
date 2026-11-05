@@ -6,6 +6,7 @@ Hướng dẫn làm việc cho coding agent. Đọc file này trước, sau đó
 
 - **Giai đoạn:** docs (WP1 đã xong).
 - **Active feature:** `F002` — kiến trúc, ADR và data contracts (xem `feature_list.json`).
+- **MVP theo panel:** pilot `antidepressants` — 12 dược chất, gene `CYP2D6` + `CYP2C19`.
 - **Chưa có code.** `pyproject.toml`, `src/`, `tests/` sẽ được tạo ở `F003`.
 - **Không commit** file Excel/DATN, VCF, PDF, `data/`.
 
@@ -17,13 +18,15 @@ Theo thứ tự:
 2. `docs/product/prd.md` — yêu cầu, use case, acceptance, error codes.
 3. `docs/domain/pgx.md` — star allele, phenotype, CPIC, pypgx, giới hạn.
 4. `docs/domain/vcf-input.md` — điều kiện VCF đầu vào, QC gate.
-5. `feature_list.json` + `progress.md` — đang làm gì.
-6. `session-handoff.md` — bàn giao phiên trước (nếu có).
+5. `docs/contracts/panel-catalog.md` — panel, dược chất, gene, version.
+6. `feature_list.json` + `progress.md` — đang làm gì.
+7. `session-handoff.md` — bàn giao phiên trước (nếu có).
 
 Không cần đọc toàn bộ repo trước khi bắt đầu; đọc đúng feature đang active.
 
 ## 2. Nguyên tắc bất biến (không tự ý thay đổi)
 
+- MVP chạy theo **panel** (pilot: antidepressants, 12 dược chất, 2 gene); không chạy toàn bộ 58 gene mặc định.
 - Chỉ nhận **VCF bgzip + index, fully phased, không missing**, GRCh37/GRCh38.
 - Star calling dùng **pypgx 0.27.0 public**; không chuyển sang fork VN nếu chưa có ADR mới.
 - Pin `pandas<3` (pypgx 0.27 lỗi với pandas 3).
@@ -68,8 +71,9 @@ docs/
   product/prd.md
   domain/pgx.md
   domain/vcf-input.md
+  contracts/
+    panel-catalog.md
   architecture/        # (F002)
-  contracts/           # (F002)
   engineering/         # (F002/F010)
   tasks/               # (F003+)
 src/pharmcow/          # (F003+)
@@ -113,6 +117,7 @@ Một feature chỉ được coi là xong khi:
 2. Lưu lịch sử run lâu dài hay xóa sau khi tải PDF?
 3. UI chỉ 1 sample/lần hay hiển thị nhiều sample trong 1 VCF?
 4. Có cần phân biệt lý do “not callable” (thiếu marker vs indeterminate) không?
+5. Một run chỉ 1 panel hay cho chọn nhiều panel?
 
 Nếu câu trả lời ảnh hưởng contract/UI, ghi vào `progress.md` trước khi code.
 

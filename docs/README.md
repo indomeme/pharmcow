@@ -8,8 +8,9 @@
 | [product/prd.md](product/prd.md) | ✅ WP1 | User story, yêu cầu chức năng, acceptance, non-goals |
 | [domain/pgx.md](domain/pgx.md) | ✅ WP1 | Star allele, phenotype, CPIC, pypgx, công cụ khác, giới hạn |
 | [domain/vcf-input.md](domain/vcf-input.md) | ✅ WP1 | Yêu cầu VCF phased/indexed, QC gate, lỗi đầu vào |
+| [contracts/panel-catalog.md](contracts/panel-catalog.md) | ✅ F002 | Panel antidepressants: 12 dược chất, gene, schema CSV |
 | `architecture/` | ⏳ | Overview + ADR |
-| `contracts/` | ⏳ | Star CSV, report JSON, database |
+| `contracts/` | ⏳ | Star CSV, report JSON, database (panel catalog đã có) |
 | `engineering/` | ⏳ | Testing, runbook |
 | `tasks/` | ⏳ | Mỗi task triển khai một file |
 

@@ -72,7 +72,31 @@ Các bảng public quan trọng (tại thời điểm 0.27.0):
 | `phenotype-table.csv` | 74 | phenotype + risk label |
 | `diplotype-table.csv` | 23.301 | diplotype → phenotype |
 
-pypgx 0.27.0 hỗ trợ 88 gene; sản phẩm của PharmCOW dùng **58 gene** (xem §6).
+pypgx 0.27.0 hỗ trợ 88 gene. PharmCOW có catalog **58 gene** (xem §6), nhưng MVP chỉ chạy **gene của panel** — hiện là 2 gene cho panel trầm cảm.
+
+## 5.1 Panel dược chất (MVP)
+
+Bảng public của pypgx 0.27.0 có **59 dược chất** trong `recommendation-table` (có text khuyến nghị) và **293 dược chất** trong `cpic-table` (metadata gene–drug). Không nên đổ tất cả vào một báo cáo.
+
+**Panel** = một nhóm bệnh/nhóm dược chất + danh sách dược chất + gene panel nhỏ:
+
+| Thành phần | Ví dụ (MVP) |
+|---|---|
+| Nhóm bệnh | Trầm cảm |
+| Nhóm dược chất | SSRI, TCA |
+| Dược chất | citalopram, escitalopram, fluvoxamine, paroxetine, sertraline, amitriptyline, clomipramine, desipramine, doxepin, imipramine, nortriptyline, trimipramine |
+| Gene | CYP2D6, CYP2C19 |
+| Nguồn | pypgx public `recommendation-table` 0.27.0 |
+
+Quy tắc:
+
+- Chỉ chạy pypgx cho **gene trong panel**.
+- Chỉ hiện **dược chất trong panel**; dược chất ngoài panel không xuất hiện trong report.
+- Dược chất trong panel nhưng gene không gọi được → hiển thị `not evaluated`, không suy phenotype.
+- Dược chất trong panel nhưng không có dòng CPIC khớp → “no recommendation”, không tự tạo khuyến nghị.
+- Toàn bộ 58 gene / 59 dược chất public là **catalog mở rộng**, không phải MVP.
+
+Panel khác (tim mạch, ung thư, giảm đau…) sẽ được thêm sau khi panel trầm cảm ổn định, mỗi panel cần catalog + test riêng.
 
 ## 6. 58 gene của sản phẩm
 

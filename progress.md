@@ -1,44 +1,51 @@
 # Progress
 
-- **Session:** 01
-- **Phase:** docs — WP1 hoàn thành, đang ở WP2/WP3 docs
+- **Session:** 02
+- **Phase:** docs — WP1 xong; chốt scope theo panel dược chất
 - **Active feature:** `F002` (xem `feature_list.json`)
+
+## Quyết định mới
+
+MVP chạy theo **panel** thay vì toàn bộ 58 gene:
+
+- Panel pilot: `antidepressants`.
+- 12 dược chất: 5 SSRI + 7 TCA.
+- Gene: `CYP2D6`, `CYP2C19`.
+- Nguồn: pypgx 0.27.0 public `recommendation-table`.
+- Report chỉ hiện dược chất trong panel; gene ngoài panel không chạy.
 
 ## Đang làm
 
-`F002` — architecture overview, ADRs, data contracts, testing/runbook.
+`F002` — architecture overview, ADRs, các contract còn lại, testing/runbook.
 
 ## Đã xong
 
-- `docs/PLAN.md`: scope, 5 WP, milestone, metrics, rủi ro.
-- `docs/product/prd.md`: use case, FR/NFR, acceptance, error codes, non-goals.
-- `docs/domain/pgx.md`: star allele, phenotype, CPIC, pypgx, 58 gene, giới hạn.
-- `docs/domain/vcf-input.md`: điều kiện VCF, QC gate, lỗi, lệnh kiểm tra.
-- `AGENTS.md`, `feature_list.json`, `progress.md`, `session-handoff.md`, `init.sh`.
-- `.gitignore`, `.editorconfig`, `CLAUDE.md`, `README.md`.
+- `docs/PLAN.md` v0.2: scope panel, WP, milestone, metrics, risks.
+- `docs/product/prd.md` v0.2: panel selection, FR, acceptance, error codes.
+- `docs/domain/pgx.md`: thêm §5.1 Panel dược chất.
+- `docs/domain/vcf-input.md`: ghi chú coverage theo gene panel.
+- `docs/contracts/panel-catalog.md`: schema CSV + 12 dòng pilot.
+- `feature_list.json`, `AGENTS.md`, `README.md`, `docs/README.md` cập nhật theo panel.
+- Harness: `AGENTS.md`, `CLAUDE.md`, `init.sh`, `progress.md`, `session-handoff.md`.
 
-## Tiếp theo (theo thứ tự)
+## Tiếp theo
 
-1. `docs/architecture/overview.md` — luồng upload → QC → pypgx → CPIC → report, component boundaries.
-2. `docs/architecture/adr/0001..0004.md` — public pypgx/phased-only; process/job model; storage (SQLite → Postgres); report contract.
+1. `docs/architecture/overview.md` — luồng panel → QC → pypgx → CPIC → report.
+2. `docs/architecture/adr/0001..0004.md`.
 3. `docs/contracts/star-csv.md`, `report-json.md`, `database.md`.
 4. `docs/engineering/testing.md`, `runbook.md`.
-5. Chuyển `F002` sang `done`, mở `F003` (scaffold FastAPI + SQLite + `/healthz`).
+5. Chuyển `F002` → `done`; mở `F003`.
 
 ## Evidence
 
-- Docs đã viết trong `docs/`; xem `git status`.
-- `./init.sh` kiểm tra docs (chưa có code nên chỉ chạy nhánh docs).
-- Chưa có benchmark/code vì `F003` chưa bắt đầu.
+- `./init.sh` → docs ok, code scaffold chưa có.
+- Panel catalog có 12 dòng; gene union = `CYP2D6`, `CYP2C19`.
+- Chưa có benchmark code vì F003 chưa bắt đầu.
 
 ## Blockers / câu hỏi mở
 
-1. MVP có filter report theo CPIC level không?
-2. Lưu lịch sử run lâu dài hay xóa sau khi tải PDF?
-3. UI chỉ 1 sample/lần hay hiển thị nhiều sample trong 1 VCF?
-4. Có cần phân biệt lý do “not callable” (thiếu marker vs indeterminate) không?
-
-## Ghi chú môi trường
-
-- `uv` dạng snap trong môi trường hiện tại có thể lỗi DBus; nếu vậy dùng binary standalone hoặc đặt `UV=/path/to/uv` khi chạy `init.sh`.
-- File Excel/DATN không được commit; `.gitignore` đã chặn `*.xlsx`.
+1. Filter report theo CPIC level trong MVP?
+2. Lưu lịch sử run hay xóa sau khi tải PDF?
+3. UI 1 sample hay nhiều sample/lần?
+4. Phân biệt lý do `not callable`?
+5. Một run 1 panel hay nhiều panel?

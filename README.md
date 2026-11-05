@@ -1,7 +1,8 @@
 # PharmCOW
 
 Personal PGx report generator: phased, imputed VCF → pypgx star alleles →
-CPIC recommendations → HTML/PDF report.
+CPIC recommendations → HTML/PDF report, scoped by a drug/gene panel
+(MVP: antidepressants — 12 drugs, CYP2D6/CYP2C19).
 
 > Research/educational use only. Not a medical device and not clinical advice.
 
@@ -13,6 +14,7 @@ CPIC recommendations → HTML/PDF report.
 - PRD: [`docs/product/prd.md`](docs/product/prd.md)
 - Domain: [`docs/domain/pgx.md`](docs/domain/pgx.md),
   [`docs/domain/vcf-input.md`](docs/domain/vcf-input.md)
+- Panel catalog: [`docs/contracts/panel-catalog.md`](docs/contracts/panel-catalog.md)
 - Làm việc với agent: [`AGENTS.md`](AGENTS.md), [`feature_list.json`](feature_list.json),
   [`progress.md`](progress.md), [`session-handoff.md`](session-handoff.md)
 
