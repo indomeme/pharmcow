@@ -134,13 +134,17 @@ Hệ thống phải hiển thị rõ panel đang dùng, dược chất nào đư
 - [x] `docs/domain/pgx.md`
 - [x] `docs/domain/vcf-input.md`
 
-**Tiếp theo (F002):**
-1. `docs/contracts/panel-catalog.md` — panel, dược chất, gene, source/version.
-2. `docs/architecture/overview.md` + 3–4 ADR ngắn.
-3. `docs/contracts/star-csv.md`, `report-json.md`, `database.md`.
-4. `docs/engineering/testing.md`, `runbook.md`.
-5. `docs/tasks/0001-scaffold.md`.
-6. `AGENTS.md` + `feature_list.json` + `progress.md` (đã có, cập nhật theo panel).
+**F002 — đã xong:**
+- [x] `docs/contracts/panel-catalog.md`
+- [x] `docs/architecture/overview.md` + 4 ADR
+- [x] `docs/contracts/star-csv.md`, `report-json.md`, `database.md`
+- [x] `docs/engineering/testing.md`, `runbook.md`
+
+**Tiếp theo (F003):**
+1. `ruff.toml`, `pytest.ini`.
+2. `src/pharmcow/` scaffold: `settings.py`, `db.py`, `models.py`, `api/app.py`.
+3. `GET /healthz`, SQLite init, `tests/test_health.py`.
+4. `pixi run check` xanh; cập nhật state; commit.
 
 ---
 

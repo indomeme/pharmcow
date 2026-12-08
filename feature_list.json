@@ -1,6 +1,6 @@
 {
-  "active": "F002",
-  "updated": "session-02",
+  "active": "F003",
+  "updated": "session-03",
   "features": [
     {
       "id": "F001",
@@ -23,7 +23,7 @@
       "id": "F002",
       "wp": "WP2/WP3",
       "title": "Architecture overview, ADRs, and contracts (panel-based)",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "F001"
       ],
@@ -37,13 +37,13 @@
       "verify": [
         "./init.sh"
       ],
-      "evidence": ""
+      "evidence": "docs/architecture/overview.md, 4 ADRs, star-csv/report-json/database contracts, testing/runbook"
     },
     {
       "id": "F003",
       "wp": "WP4",
       "title": "Scaffold FastAPI + SQLite + health endpoint",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "F002"
       ],

@@ -4,8 +4,8 @@ Hướng dẫn làm việc cho coding agent. Đọc file này trước, sau đó
 
 ## 0. Trạng thái hiện tại
 
-- **Giai đoạn:** docs (WP1 đã xong).
-- **Active feature:** `F002` — kiến trúc, ADR và data contracts (xem `feature_list.json`).
+- **Giai đoạn:** docs + scaffold (F002 đã xong, F003 bắt đầu).
+- **Active feature:** `F003` — scaffold FastAPI + SQLite + `/healthz` (xem `feature_list.json`).
 - **MVP theo panel:** pilot `antidepressants` — 12 dược chất, gene `CYP2D6` + `CYP2C19`.
 - **Chưa có code.** `pixi.toml`/`pixi.lock` đã có (Python 3.12.16); `src/`, `tests/` sẽ được tạo ở `F003`.
 - **Không commit** file Excel/DATN, VCF, PDF, `data/`.
@@ -18,9 +18,10 @@ Theo thứ tự:
 2. `docs/product/prd.md` — yêu cầu, use case, acceptance, error codes.
 3. `docs/domain/pgx.md` — star allele, phenotype, CPIC, pypgx, giới hạn.
 4. `docs/domain/vcf-input.md` — điều kiện VCF đầu vào, QC gate.
-5. `docs/contracts/panel-catalog.md` — panel, dược chất, gene, version.
-6. `feature_list.json` + `progress.md` — đang làm gì.
-7. `session-handoff.md` — bàn giao phiên trước (nếu có).
+5. `docs/architecture/overview.md` + `docs/architecture/adr/` — kiến trúc và quyết định.
+6. `docs/contracts/` — panel catalog, star CSV, report JSON, database.
+7. `feature_list.json` + `progress.md` — đang làm gì.
+8. `session-handoff.md` — bàn giao phiên trước (nếu có).
 
 Không cần đọc toàn bộ repo trước khi bắt đầu; đọc đúng feature đang active.
 
@@ -88,8 +89,15 @@ docs/
   domain/vcf-input.md
   contracts/
     panel-catalog.md
-  architecture/        # (F002)
-  engineering/         # (F002/F010)
+    star-csv.md
+    report-json.md
+    database.md
+  architecture/
+    overview.md
+    adr/0001..0004.md
+  engineering/
+    testing.md
+    runbook.md
   tasks/               # (F003+)
 src/pharmcow/          # (F003+)
 tests/                 # (F003+)

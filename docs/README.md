@@ -11,9 +11,12 @@
 | [contracts/panel-catalog.md](contracts/panel-catalog.md) | ✅ F002 | Panel antidepressants: 12 dược chất, gene, schema CSV |
 | [REFERENCES.md](REFERENCES.md) | ✅ | Chỉ mục nguồn/link, số liệu, gợi ý BibTeX |
 | [architecture/overview.md](architecture/overview.md) | ✅ F002 | Cấu trúc codebase MVP, module, API, DB schema |
-| `architecture/adr/` | ⏳ | 3–4 ADR ngắn |
-| `contracts/` | ⏳ | Star CSV, report JSON, database (panel catalog đã có) |
-| `engineering/` | ⏳ | Testing, runbook |
+| [architecture/adr/](architecture/adr/) | ✅ F002 | 0001 pypgx/phased-only, 0002 process model, 0003 storage, 0004 report |
+| [contracts/star-csv.md](contracts/star-csv.md) | ✅ F002 | Canonical star-call table |
+| [contracts/report-json.md](contracts/report-json.md) | ✅ F002 | Canonical report data cho HTML/PDF |
+| [contracts/database.md](contracts/database.md) | ✅ F002 | Schema runs/samples/reports |
+| [engineering/testing.md](engineering/testing.md) | ✅ F002 | Test pyramid, fixtures, case bắt buộc |
+| [engineering/runbook.md](engineering/runbook.md) | ✅ F002 | Setup, chạy app, VCF, lỗi thường gặp |
 | `tasks/` | ⏳ | Mỗi task triển khai một file |
 
 Nguồn của plan: file DATN của bạn (mục 3–4), hiện là `PGNV - Nguyễn Anh Tuấn - 20204930.xlsx`.

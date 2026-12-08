@@ -1,50 +1,44 @@
 # Progress
 
-- **Session:** 02
-- **Phase:** docs + env — WP1 xong; pixi env đã cài (Python 3.12.16)
-- **Active feature:** `F002` (xem `feature_list.json`)
+- **Session:** 03
+- **Phase:** scaffold — F002 đã xong, bắt đầu F003
+- **Active feature:** `F003` (xem `feature_list.json`)
 
-## Quyết định mới
+## Đã xong trong F002
 
-MVP chạy theo **panel** thay vì toàn bộ 58 gene:
+- `docs/architecture/overview.md` — cấu trúc codebase MVP.
+- 4 ADR:
+  - `0001-public-pypgx-phased-only.md`
+  - `0002-process-model.md`
+  - `0003-storage.md`
+  - `0004-report-contract.md`
+- Contracts:
+  - `panel-catalog.md`
+  - `star-csv.md`
+  - `report-json.md`
+  - `database.md`
+- Engineering:
+  - `testing.md`
+  - `runbook.md`
 
-- Panel pilot: `antidepressants`.
-- 12 dược chất: 5 SSRI + 7 TCA.
-- Gene: `CYP2D6`, `CYP2C19`.
-- Nguồn: pypgx 0.27.0 public `recommendation-table`.
-- Report chỉ hiện dược chất trong panel; gene ngoài panel không chạy.
+## Đang làm — F003
 
-## Đang làm
-
-`F002` — architecture overview, ADRs, các contract còn lại, testing/runbook.
-
-## Đã xong
-
-- `docs/architecture/overview.md`: cấu trúc codebase MVP, module boundaries, API, DB schema.
-
-- `docs/PLAN.md` v0.2: scope panel, WP, milestone, metrics, risks.
-- `docs/product/prd.md` v0.2: panel selection, FR, acceptance, error codes.
-- `docs/domain/pgx.md`: thêm §5.1 Panel dược chất.
-- `docs/domain/vcf-input.md`: ghi chú coverage theo gene panel.
-- `docs/contracts/panel-catalog.md`: schema CSV + 12 dòng pilot.
-- `feature_list.json`, `AGENTS.md`, `README.md`, `docs/README.md` cập nhật theo panel.
-- Harness: `AGENTS.md`, `CLAUDE.md`, `init.sh`, `progress.md`, `session-handoff.md`.
-- `pixi.toml` + `pixi.lock`: Python 3.12.16, pypgx 0.27.0, pandas 2.3.3, pysam, bcftools, FastAPI, WeasyPrint, Ruff, pytest, pytest-cov.
-- Project skills: `fastapi`, `htmx`, `pytest-coverage` trong `.agents/skills/` + `skills-lock.json`.
+1. `ruff.toml`, `pytest.ini`.
+2. `src/pharmcow/` scaffold: `settings.py`, `db.py`, `models.py`, `api/app.py`.
+3. `GET /healthz` + SQLite init.
+4. `tests/test_health.py`; `pixi run check`.
 
 ## Tiếp theo
 
-1. `docs/architecture/adr/0001..0004.md` — public pypgx/phased-only, process model, storage, report.
-2. `docs/contracts/star-csv.md`, `report-json.md`, `database.md`.
-3. `docs/engineering/testing.md`, `runbook.md`.
-4. Chuyển `F002` → `done`; mở `F003`.
+1. Hoàn tất scaffold F003, chuyển F003 → done.
+2. F004: upload + QC gate.
 
 ## Evidence
 
-- `./init.sh` → docs ok; `pixi env ready`; code scaffold chưa có.
-- `pixi run python --version` → 3.12.16; pypgx tables 724/518; pandas 2.3.3.
-- Panel catalog có 12 dòng; gene union = `CYP2D6`, `CYP2C19`.
-- Chưa có benchmark code vì F003 chưa bắt đầu.
+- `./init.sh` → docs ok; pixi env ready.
+- `pixi run python --version` → 3.12.16.
+- `pypgx` tables 724/518; `pytest-cov` 7.1.0.
+- Chưa có `src/`/`tests/`.
 
 ## Blockers / câu hỏi mở
 
