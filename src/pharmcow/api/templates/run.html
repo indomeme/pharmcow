@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Run {{ run.id[:12] }} — PharmCOW{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="/">← New run</a></div>
+<h1>Run {{ run.id[:12] }}</h1>
+<p class="muted">Panel <strong>{{ run.panel_id }}</strong> · Assembly {{ (run.params or {}).get("assembly", "auto") }} · Created {{ run.created_at }}</p>
+
+{% include "_status.html" %}
+{% endblock %}

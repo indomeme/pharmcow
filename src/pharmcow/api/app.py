@@ -7,20 +7,36 @@ from pathlib import Path
 from typing import Annotated
 from uuid import uuid4
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
+from sqlalchemy import select
 
 from pharmcow import __version__
-from pharmcow.catalogs.panels import load_panel
+from pharmcow.catalogs.panels import list_panels, load_panel
 from pharmcow.db import SessionLocal, init_db
 from pharmcow.errors import PharmcowError
-from pharmcow.models import Run, Sample, utcnow
+from pharmcow.jobs.runner import reset_stale_runs, submit_run
+from pharmcow.models import Report, Run, Sample, utcnow
 from pharmcow.settings import settings
 from pharmcow.star.qc import validate_vcf
+
+_API_DIR = Path(__file__).parent
+_TEMPLATES = Jinja2Templates(directory=str(_API_DIR / "templates"))
+_STAGES = [
+    ("qc", "QC"),
+    ("star", "Star calling"),
+    ("recommend", "CPIC"),
+    ("report", "Report"),
+]
+_STAGE_KEYS = [key for key, _ in _STAGES]
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     init_db()
+    reset_stale_runs()
     yield
 
 
@@ -29,6 +45,7 @@ app = FastAPI(
     version=__version__,
     lifespan=lifespan,
 )
+app.mount("/static", StaticFiles(directory=str(_API_DIR / "static")), name="static")
 
 
 def _as_http(exc: PharmcowError) -> HTTPException:
@@ -44,9 +61,134 @@ def _save_upload(upload: UploadFile, destination: Path) -> None:
         shutil.copyfileobj(upload.file, handle)
 
 
+def _stage_index(stage: str) -> int:
+    try:
+        return _STAGE_KEYS.index(stage)
+    except ValueError:
+        return 0
+
+
+def _run_context(db, run: Run) -> dict:
+    samples = db.scalars(
+        select(Sample).where(Sample.run_id == run.id).order_by(Sample.barcode)
+    ).all()
+    reports = {
+        report.sample_id: report
+        for report in db.scalars(select(Report).where(Report.run_id == run.id)).all()
+    }
+    return {
+        "run": run,
+        "samples": samples,
+        "reports": reports,
+        "stages": _STAGES,
+        "stage_index": len(_STAGES) if run.status == "done" else _stage_index(run.stage),
+    }
+
+
 @app.get("/healthz")
 def healthz() -> dict[str, str]:
     return {"status": "ok"}
+
+
+@app.get("/")
+def index(request: Request):
+    with SessionLocal() as db:
+        runs = db.scalars(select(Run).order_by(Run.created_at.desc()).limit(20)).all()
+    return _TEMPLATES.TemplateResponse(
+        request,
+        "index.html",
+        {"runs": runs, "panels": list_panels(), "version": __version__},
+    )
+
+
+@app.get("/runs/{run_id}")
+def run_page(request: Request, run_id: str):
+    with SessionLocal() as db:
+        run = db.get(Run, run_id)
+        if run is None:
+            raise HTTPException(status_code=404, detail="Run not found")
+        context = _run_context(db, run)
+    return _TEMPLATES.TemplateResponse(request, "run.html", context)
+
+
+@app.get("/runs/{run_id}/status-fragment")
+def run_status_fragment(request: Request, run_id: str):
+    with SessionLocal() as db:
+        run = db.get(Run, run_id)
+        if run is None:
+            raise HTTPException(status_code=404, detail="Run not found")
+        context = _run_context(db, run)
+    return _TEMPLATES.TemplateResponse(request, "_status.html", context)
+
+
+@app.get("/runs/{run_id}/status")
+def run_status(run_id: str) -> dict:
+    with SessionLocal() as db:
+        run = db.get(Run, run_id)
+        if run is None:
+            raise HTTPException(status_code=404, detail="Run not found")
+        samples = db.scalars(
+            select(Sample).where(Sample.run_id == run_id).order_by(Sample.barcode)
+        ).all()
+        reports = {
+            report.sample_id: report
+            for report in db.scalars(select(Report).where(Report.run_id == run_id)).all()
+        }
+    return {
+        "id": run.id,
+        "panel_id": run.panel_id,
+        "status": run.status,
+        "stage": run.stage,
+        "error_code": run.error_code,
+        "error_message": run.error_message,
+        "samples": [
+            {
+                "id": sample.id,
+                "barcode": sample.barcode,
+                "report_ready": sample.id in reports,
+                "report_url": (
+                    f"/runs/{run_id}/samples/{sample.id}/report" if sample.id in reports else None
+                ),
+                "pdf_url": (
+                    f"/runs/{run_id}/samples/{sample.id}/report.pdf"
+                    if sample.id in reports and reports[sample.id].pdf_path
+                    else None
+                ),
+            }
+            for sample in samples
+        ],
+    }
+
+
+def _report_paths(run_id: str, sample_id: str) -> tuple[Path, Path | None]:
+    with SessionLocal() as db:
+        report = db.scalar(
+            select(Report).where(
+                Report.run_id == run_id,
+                Report.sample_id == sample_id,
+            )
+        )
+        if report is None:
+            raise HTTPException(status_code=404, detail="Report not ready")
+        html_path = Path(report.html_path)
+        pdf_path = Path(report.pdf_path) if report.pdf_path else None
+    if not html_path.exists():
+        raise HTTPException(status_code=404, detail="Report file missing")
+    return html_path, pdf_path
+
+
+@app.get("/runs/{run_id}/samples/{sample_id}/report")
+def report_html(run_id: str, sample_id: str):
+    html_path, _ = _report_paths(run_id, sample_id)
+    return FileResponse(html_path, media_type="text/html")
+
+
+@app.get("/runs/{run_id}/samples/{sample_id}/report.pdf")
+def report_pdf(run_id: str, sample_id: str):
+    _, pdf_path = _report_paths(run_id, sample_id)
+    if pdf_path is None or not pdf_path.exists():
+        raise HTTPException(status_code=404, detail="PDF not ready")
+    return FileResponse(pdf_path, media_type="application/pdf", filename=pdf_path.name)
 
 
 @app.post("/runs", status_code=202)
@@ -118,6 +260,7 @@ def create_run(
             db.add(Sample(id=uuid4().hex, run_id=run_id, barcode=barcode, star=[]))
         db.commit()
 
+    submit_run(run_id)
     return {
         "run_id": run_id,
         "status": "queued",

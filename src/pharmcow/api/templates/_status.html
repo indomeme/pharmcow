@@ -1,0 +1,47 @@
+<div id="run-status"
+     hx-get="/runs/{{ run.id }}/status-fragment"
+     hx-trigger="{% if run.status in ('done', 'failed') %}load{% else %}load, every 2s{% endif %}"
+     hx-swap="outerHTML">
+  <div class="status-head">
+    <span class="badge {{ run.status }}">{{ run.status }}</span>
+    {% if run.error_code %}<span class="error">{{ run.error_code }}: {{ run.error_message }}</span>{% endif %}
+  </div>
+
+  <ol class="timeline">
+    {% for key, label in stages %}
+      <li class="{% if loop.index0 < stage_index %}done{% elif loop.index0 == stage_index and run.status == 'running' %}active{% endif %}">
+        <span>{{ label }}</span>
+      </li>
+    {% endfor %}
+  </ol>
+
+  <h2>Samples</h2>
+  {% if samples %}
+  <table>
+    <thead><tr><th>Sample</th><th>Report</th><th>PDF</th></tr></thead>
+    <tbody>
+    {% for sample in samples %}
+      <tr>
+        <td>{{ sample.barcode }}</td>
+        <td>
+          {% if reports.get(sample.id) %}
+            <a href="/runs/{{ run.id }}/samples/{{ sample.id }}/report">view report</a>
+          {% else %}<span class="muted">pending</span>{% endif %}
+        </td>
+        <td>
+          {% if reports.get(sample.id) and reports.get(sample.id).pdf_path %}
+            <a href="/runs/{{ run.id }}/samples/{{ sample.id }}/report.pdf">download PDF</a>
+          {% else %}<span class="muted">pending</span>{% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">No samples recorded.</p>
+  {% endif %}
+
+  {% if run.status == "done" %}
+  <p class="muted">Completed at {{ run.finished_at }}.</p>
+  {% endif %}
+</div>

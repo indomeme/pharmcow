@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}PharmCOW — new run{% endblock %}
+{% block content %}
+<h1>New run</h1>
+<p class="muted">Upload a bgzipped, indexed, fully phased VCF. Panel: antidepressants (12 drugs, CYP2D6 + CYP2C19).</p>
+
+<form id="upload-form" class="card" enctype="multipart/form-data">
+  <div class="grid">
+    <label>Panel
+      <select name="panel_id">
+        {% for panel in panels %}<option value="{{ panel }}">{{ panel }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Assembly
+      <select name="assembly">
+        <option value="auto">Auto detect</option>
+        <option value="GRCh38">GRCh38</option>
+        <option value="GRCh37">GRCh37</option>
+      </select>
+    </label>
+  </div>
+  <label>VCF (.vcf.gz, bgzipped, phased)
+    <div id="dropzone" class="dropzone">
+      <strong>Drop VCF here</strong> or click to choose a file
+      <input id="vcf-input" type="file" name="vcf" accept=".vcf.gz,application/gzip" required>
+    </div>
+  </label>
+  <label>Index (optional .tbi/.csi)
+    <input type="file" name="index" accept=".tbi,.csi">
+  </label>
+  <button type="submit" id="upload-button">Upload and run</button>
+  <p id="form-error" class="error" role="alert"></p>
+</form>
+
+<h2>Recent runs</h2>
+{% if runs %}
+<table>
+  <thead><tr><th>Run</th><th>Panel</th><th>Status</th><th>Created</th></tr></thead>
+  <tbody>
+  {% for run in runs %}
+    <tr>
+      <td><a href="/runs/{{ run.id }}">{{ run.id[:12] }}</a></td>
+      <td>{{ run.panel_id }}</td>
+      <td><span class="badge {{ run.status }}">{{ run.status }}</span></td>
+      <td class="muted">{{ run.created_at }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="muted">No runs yet.</p>
+{% endif %}
+{% endblock %}
