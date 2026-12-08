@@ -1,31 +1,30 @@
-# Session handoff — 03
+# Session handoff — 04
 
 ## Trạng thái
 
-- F002 **done**; F003 **in progress**.
-- Chưa có `src/`/`tests/`; môi trường pixi đã sẵn sàng.
-- Python 3.12.16, pypgx 0.27.0, pandas 2.3.3, pysam 0.24.1, bcftools 1.25.
+- F003 **done**; F004 **in progress**.
+- Có scaffold FastAPI + SQLite + `/healthz`; chưa có upload/QC/pipeline.
+- Env: Python 3.12.16, pixi, pypgx 0.27.0, pandas 2.3.3.
 
 ## Đã hoàn thành
 
-- 4 ADR: pypgx public/phased-only, process model, storage, report contract.
-- Contracts: `star-csv.md`, `report-json.md`, `database.md`.
-- Engineering: `testing.md`, `runbook.md`.
-- Cập nhật `docs/README.md`, `feature_list.json`, `AGENTS.md`.
+- `src/pharmcow/settings.py`, `db.py`, `models.py`, `api/app.py`.
+- `GET /healthz`, DB init, SQLite WAL/foreign keys.
+- `ruff.toml`, `pytest.ini`, 3 test pass.
 
 ## Việc tiếp theo
 
-1. Tạo `ruff.toml`, `pytest.ini`.
-2. Scaffold `src/pharmcow/`: `settings.py`, `db.py`, `models.py`, `api/app.py`.
-3. Thêm `GET /healthz`, khởi tạo SQLite, `tests/test_health.py`.
-4. Chạy `pixi run check`, cập nhật state, commit.
+1. Viết panel catalog loader.
+2. Thêm upload endpoint + lưu VCF.
+3. QC gate + error codes.
+4. Tests cho unphased/missing/no index/unknown assembly.
 
 ## Lệnh đã chạy
 
 ```bash
 ./init.sh
-# docs ok
-# pixi env ready; code not scaffolded yet (F003)
+pixi run check
+pixi run serve   # GET /healthz -> 200
 ```
 
 ## Blocker / câu hỏi mở

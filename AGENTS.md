@@ -4,10 +4,10 @@ Hướng dẫn làm việc cho coding agent. Đọc file này trước, sau đó
 
 ## 0. Trạng thái hiện tại
 
-- **Giai đoạn:** docs + scaffold (F002 đã xong, F003 bắt đầu).
-- **Active feature:** `F003` — scaffold FastAPI + SQLite + `/healthz` (xem `feature_list.json`).
+- **Giai đoạn:** code (F003 đã xong, F004 bắt đầu).
+- **Active feature:** `F004` — upload VCF + QC gate (xem `feature_list.json`).
 - **MVP theo panel:** pilot `antidepressants` — 12 dược chất, gene `CYP2D6` + `CYP2C19`.
-- **Chưa có code.** `pixi.toml`/`pixi.lock` đã có (Python 3.12.16); `src/`, `tests/` sẽ được tạo ở `F003`.
+- **Scaffold F003:** FastAPI + SQLite + `/healthz` đã chạy; upload/pipeline chưa có. Python 3.12.16 trong pixi.
 - **Không commit** file Excel/DATN, VCF, PDF, `data/`.
 
 ## 1. Đọc gì trước
@@ -43,10 +43,10 @@ Không cần đọc toàn bộ repo trước khi bắt đầu; đọc đúng fea
 Hiện tại:
 
 ```bash
-./init.sh        # kiểm tra docs; nếu có pixi.toml thì pixi install + check
+./init.sh        # docs + pixi install + pixi run check
 ```
 
-Sau khi có scaffold (F003), các lệnh dự kiến:
+Các lệnh thường dùng:
 
 ```bash
 pixi install
@@ -56,7 +56,7 @@ pixi run lint
 pixi run check   # lint + format check + pytest (bắt buộc trước khi báo done)
 ```
 
-Task `check` đã có trong `pixi.toml`; `F003` phải đảm bảo `pixi run check` chạy được khi có code. Không tự bịa lệnh mới; nếu thiếu task, cập nhật `pixi.toml` + `AGENTS.md`.
+Task `check` đã có trong `pixi.toml`; `pixi run check` đã chạy được (3 test); giữ xanh khi thêm code. Không tự bịa lệnh mới; nếu thiếu task, cập nhật `pixi.toml` + `AGENTS.md`.
 
 ## 3.1 Skills đã cài
 
@@ -68,7 +68,7 @@ Project-level trong `.agents/skills/` (khóa bởi `skills-lock.json`):
 
 `docker-development`, `harness-creator`, `git-commit` là skill có sẵn, không nằm trong repo.
 
-## 4. Cấu trúc repo (dự kiến)
+## 4. Cấu trúc repo (hiện tại)
 
 ```
 AGENTS.md
@@ -98,9 +98,9 @@ docs/
   engineering/
     testing.md
     runbook.md
-  tasks/               # (F003+)
-src/pharmcow/          # (F003+)
-tests/                 # (F003+)
+  tasks/               # F004+
+src/pharmcow/          # F003 done
+tests/                 # F003 done
 data/                  # local only, gitignored
 ```
 

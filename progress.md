@@ -1,49 +1,33 @@
 # Progress
 
-- **Session:** 03
-- **Phase:** scaffold — F002 đã xong, bắt đầu F003
-- **Active feature:** `F003` (xem `feature_list.json`)
+- **Session:** 04
+- **Phase:** code — F003 done, F004 bắt đầu
+- **Active feature:** `F004`
 
-## Đã xong trong F002
+## Đã xong F003
 
-- `docs/architecture/overview.md` — cấu trúc codebase MVP.
-- 4 ADR:
-  - `0001-public-pypgx-phased-only.md`
-  - `0002-process-model.md`
-  - `0003-storage.md`
-  - `0004-report-contract.md`
-- Contracts:
-  - `panel-catalog.md`
-  - `star-csv.md`
-  - `report-json.md`
-  - `database.md`
-- Engineering:
-  - `testing.md`
-  - `runbook.md`
+- `ruff.toml`, `pytest.ini`.
+- `src/pharmcow/`:
+  - `settings.py` (PHARMCOW_* env, SQLite/Postgres URL)
+  - `db.py` (SQLite WAL/foreign keys, `init_db`)
+  - `models.py` (`runs`, `samples`, `reports`, JSON/JSONB)
+  - `api/app.py` (`GET /healthz`, lifespan init DB)
+- Tests: `tests/unit/test_db.py`, `tests/integration/test_health.py`.
+- Verified: `pixi run check` → 3 passed; `GET /healthz` → 200; `pixi run serve` smoke OK.
 
-## Đang làm — F003
+## Đang làm — F004
 
-1. `ruff.toml`, `pytest.ini`.
-2. `src/pharmcow/` scaffold: `settings.py`, `db.py`, `models.py`, `api/app.py`.
-3. `GET /healthz` + SQLite init.
-4. `tests/test_health.py`; `pixi run check`.
+1. Panel catalog loader (`src/pharmcow/catalogs/panels.csv`).
+2. Upload VCF + index endpoint.
+3. QC gate: no index, assembly, unphased, missing, sample count, empty.
+4. Error code + tests cho từng case.
 
 ## Tiếp theo
 
-1. Hoàn tất scaffold F003, chuyển F003 → done.
-2. F004: upload + QC gate.
+- F004 done → F005 pypgx adapter 1 gene.
 
 ## Evidence
 
-- `./init.sh` → docs ok; pixi env ready.
-- `pixi run python --version` → 3.12.16.
-- `pypgx` tables 724/518; `pytest-cov` 7.1.0.
-- Chưa có `src/`/`tests/`.
-
-## Blockers / câu hỏi mở
-
-1. Filter report theo CPIC level trong MVP?
-2. Lưu lịch sử run hay xóa sau khi tải PDF?
-3. UI 1 sample hay nhiều sample/lần?
-4. Phân biệt lý do `not callable`?
-5. Một run 1 panel hay nhiều panel?
+- `./init.sh` → docs ok; pixi install; check 3 passed.
+- `pixi run serve` → `GET /healthz` 200.
+- `PRAGMA foreign_keys=1`; tables `runs/samples/reports`.

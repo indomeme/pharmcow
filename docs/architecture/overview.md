@@ -8,10 +8,10 @@ Mục tiêu của tài liệu: chốt **cấu trúc codebase tối thiểu** đ�
 
 ## 0. Trạng thái triển khai
 
-- **Hiện tại repo chưa có application code.** Chưa có `src/`, `tests/`, `Dockerfile`.
-- Đã có: docs, harness (`AGENTS.md`, `feature_list.json`, `init.sh`) và môi trường pixi (Python 3.12.16).
-- Vì vậy phần dưới là **kiến trúc mục tiêu của MVP**, sẽ được hiện thực từ `F003`.
-- `./init.sh` hiện dừng ở `pixi env ready; code not scaffolded yet (F003)`.
+- **F003 đã xong:** scaffold `src/pharmcow/`, SQLite models, `GET /healthz`, test DB/health.
+- **Chưa có:** upload, QC, pypgx adapter, CPIC mapping, report, UI (F004+).
+- Môi trường: pixi, Python 3.12.16.
+- `./init.sh` hiện chạy `pixi install` + `pixi run check` (3 test).
 
 ---
 

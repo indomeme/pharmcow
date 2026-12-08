@@ -8,7 +8,7 @@ CPIC recommendations → HTML/PDF report, scoped by a drug/gene panel
 
 ## Trạng thái
 
-Đang ở giai đoạn **docs** (WP1 xong). Chưa có code; môi trường pixi đã sẵn sàng (Python 3.12.16).
+Đang ở giai đoạn **code**: F003 (FastAPI + SQLite + `/healthz`) đã xong; F004 (upload + QC) là bước tiếp theo.
 
 - Kế hoạch: [`docs/PLAN.md`](docs/PLAN.md)
 - PRD: [`docs/product/prd.md`](docs/product/prd.md)

@@ -140,11 +140,16 @@ Hệ thống phải hiển thị rõ panel đang dùng, dược chất nào đư
 - [x] `docs/contracts/star-csv.md`, `report-json.md`, `database.md`
 - [x] `docs/engineering/testing.md`, `runbook.md`
 
-**Tiếp theo (F003):**
-1. `ruff.toml`, `pytest.ini`.
-2. `src/pharmcow/` scaffold: `settings.py`, `db.py`, `models.py`, `api/app.py`.
-3. `GET /healthz`, SQLite init, `tests/test_health.py`.
-4. `pixi run check` xanh; cập nhật state; commit.
+**F003 — đã xong:**
+- [x] `ruff.toml`, `pytest.ini`
+- [x] `src/pharmcow/` scaffold + SQLite models
+- [x] `GET /healthz`, `pixi run check` (3 test)
+
+**Tiếp theo (F004):**
+1. Panel catalog loader + upload endpoint.
+2. QC gate: index/assembly/phasing/missing.
+3. Error codes + test cho từng case lỗi.
+4. `pixi run check` xanh; cập nhật state.
 
 ---
 

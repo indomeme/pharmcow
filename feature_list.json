@@ -1,6 +1,6 @@
 {
-  "active": "F003",
-  "updated": "session-03",
+  "active": "F004",
+  "updated": "session-04",
   "features": [
     {
       "id": "F001",
@@ -43,7 +43,7 @@
       "id": "F003",
       "wp": "WP4",
       "title": "Scaffold FastAPI + SQLite + health endpoint",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "F002"
       ],
@@ -56,13 +56,13 @@
       "verify": [
         "pixi run check"
       ],
-      "evidence": ""
+      "evidence": "pixi run check: 3 tests pass; /healthz 200; SQLite tables runs/samples/reports"
     },
     {
       "id": "F004",
       "wp": "WP4",
       "title": "VCF upload and QC gate",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "F003"
       ],
