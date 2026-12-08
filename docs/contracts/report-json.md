@@ -79,6 +79,7 @@ data/reports/{run_id}/{sample_id}.pdf
       "pmid": "12345678"
     }
   ],
+  "gene_errors": {},
   "versions": {
     "pypgx": "0.27.0",
     "pandas": "2.3.3",
@@ -96,6 +97,7 @@ data/reports/{run_id}/{sample_id}.pdf
 ## 4. Quy tắc
 
 1. `genes` chứa **mọi gene panel**, kể cả `callable=false`.
+2. `gene_errors` là map gene → lỗi pypgx (rỗng nếu không có).
 2. `drugs` chứa **mọi dược chất panel**; không bỏ dòng.
 3. `status` chỉ nhận:
    - `recommended`: có recommendation + CPIC level.

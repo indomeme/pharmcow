@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PharmCOW report — {{ sample.id }}</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 16mm 14mm 18mm;
+      @bottom-center {
+        content: "PharmCOW · research/educational use only · page " counter(page) " / " counter(pages);
+        font-size: 8pt;
+        color: #666;
+      }
+    }
+    body { font-family: "DejaVu Sans", "Noto Sans", sans-serif; color: #1f2933; font-size: 9.5pt; }
+    h1 { font-size: 20pt; margin: 0 0 2mm; }
+    h3 { font-size: 10.5pt; margin: 4mm 0 1mm; color: #334e68; }
+    h2 { font-size: 13pt; margin: 7mm 0 2mm; border-bottom: 1px solid #d9e2ec; padding-bottom: 1mm; }
+    .muted { color: #616e7c; }
+    .banner { background: #f0f4f8; border: 1px solid #d9e2ec; padding: 3mm; margin: 3mm 0; }
+    .warn { background: #fffbea; border: 1px solid #f0d58c; padding: 3mm; margin: 3mm 0; }
+    .cards { display: flex; gap: 3mm; margin: 4mm 0; }
+    .card { flex: 1; border: 1px solid #d9e2ec; padding: 3mm; }
+    .card strong { display: block; font-size: 15pt; }
+    table { width: 100%; border-collapse: collapse; margin-top: 2mm; }
+    th, td { border: 1px solid #d9e2ec; padding: 1.5mm; text-align: left; vertical-align: top; }
+    th { background: #f0f4f8; font-size: 8.5pt; }
+    td { font-size: 8.5pt; }
+    .ok { color: #0b7285; font-weight: bold; }
+    .no { color: #a61b1b; font-weight: bold; }
+    .small { font-size: 8pt; }
+    ul { margin: 1mm 0 0 4mm; padding: 0; }
+    li { margin: 0.5mm 0; }
+    a { color: #0b5fff; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="muted small">PharmCOW · panel {{ panel.id }} · schema {{ schema_version }}</div>
+  <h1>Pharmacogenomics Report</h1>
+  <div class="muted">Sample <strong>{{ sample.id }}</strong> · Assembly {{ assembly }} · Generated {{ generated_at }}</div>
+
+  <div class="warn">
+    <strong>{{ disclaimer }}</strong>
+    This report is not a diagnosis or treatment recommendation.
+  </div>
+
+  <div class="cards">
+    <div class="card">Genes<div><strong>{{ genes|length }}</strong></div></div>
+    <div class="card">Callable<div><strong class="ok">{{ genes|selectattr("callable")|list|length }}</strong></div></div>
+    <div class="card">Panel drugs<div><strong>{{ drugs|length }}</strong></div></div>
+    <div class="card">Recommended<div><strong class="ok">{{ drugs|selectattr("status", "equalto", "recommended")|list|length }}</strong></div></div>
+  </div>
+
+  <h2>1. Gene results</h2>
+  <table>
+    <thead><tr><th>Gene</th><th>Diplotype</th><th>Phenotype</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for gene in genes %}
+      <tr>
+        <td>{{ gene.gene }}</td>
+        <td>{{ gene.diplotype or "—" }}</td>
+        <td>{{ gene.phenotype }}</td>
+        <td>{% if gene.callable %}<span class="ok">called</span>{% else %}<span class="no">not callable</span>{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% if gene_errors %}
+  <div class="small muted">Gene errors: {% for gene, message in gene_errors.items() %}{{ gene }}: {{ message }}{% if not loop.last %}; {% endif %}{% endfor %}</div>
+  {% endif %}
+
+  <h2>2. Drug recommendations</h2>
+  {% for level, group in drugs|groupby("cpic_level", default="Other") %}
+  <h3>CPIC level {{ level }}</h3>
+  <table>
+    <thead><tr><th>Drug</th><th>Class</th><th>Phenotypes</th><th>Status</th><th>Recommendation</th><th>CPIC</th></tr></thead>
+    <tbody>
+    {% for drug in group %}
+      <tr>
+        <td><strong>{{ drug.drug }}</strong></td>
+        <td>{{ drug.drug_class }}</td>
+        <td>
+          {% for gene, phenotype in drug.phenotypes.items() %}
+            {{ gene }}: {{ phenotype }}{% if not loop.last %}<br>{% endif %}
+          {% endfor %}
+        </td>
+        <td>
+          {% if drug.status == "recommended" %}<span class="ok">recommended</span>
+          {% elif drug.status == "not_evaluated" %}<span class="no">not evaluated</span>
+          {% else %}<span class="muted">no recommendation</span>{% endif %}
+        </td>
+        <td>{{ drug.recommendation or "—" }}</td>
+        <td>
+          {% if drug.cpic_level %}{{ drug.cpic_level }}{% else %}—{% endif %}
+          {% if drug.guideline_url %}<br><a href="{{ drug.guideline_url }}">guideline</a>{% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% endfor %}
+
+  <h2>3. Limitations</h2>
+  <ul>
+    {% for item in limitations %}<li>{{ item }}</li>{% endfor %}
+  </ul>
+
+  <h2>4. Provenance</h2>
+  <div class="small muted">
+    Panel: {{ panel.name }} ({{ panel.id }}) · panel source {{ panel.source_version }}<br>
+    pypgx {{ versions.pypgx }} · pandas {{ versions.pandas }} · catalog {{ versions.panel_catalog }}
+  </div>
+</body>
+</html>
