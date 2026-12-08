@@ -62,6 +62,18 @@ def test_too_many_samples_are_rejected(tmp_path: Path) -> None:
     _assert_code(path, "INPUT_TOO_MANY_SAMPLES")
 
 
+def test_ncbi38_reference_is_detected(tmp_path: Path) -> None:
+    path = write_vcf(
+        tmp_path / "ncbi38.vcf.gz",
+        reference="NCBI38",
+        include_chr1=False,
+    )
+
+    result = _validate(path)
+
+    assert result.assembly == "GRCh38"
+
+
 def test_unknown_assembly_is_rejected(tmp_path: Path) -> None:
     path = write_vcf(
         tmp_path / "unknown.vcf.gz",
