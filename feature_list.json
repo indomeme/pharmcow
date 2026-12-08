@@ -1,6 +1,6 @@
 {
-  "active": "F008",
-  "updated": "session-08",
+  "active": "F009",
+  "updated": "session-09",
   "features": [
     {
       "id": "F001",
@@ -138,7 +138,7 @@
       "id": "F008",
       "wp": "WP4",
       "title": "Report data, HTML and PDF",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "F006",
         "F007"
@@ -152,13 +152,13 @@
         "pixi run check",
         "pixi run report"
       ],
-      "evidence": ""
+      "evidence": "report JSON + HTML/PDF A4 (2 pages); drugs grouped by CPIC level; 29 tests pass"
     },
     {
       "id": "F009",
       "wp": "WP4",
       "title": "htmx UI: panel selection, upload, progress, report viewer",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "F008"
       ],

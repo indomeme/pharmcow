@@ -166,10 +166,16 @@ Hệ thống phải hiển thị rõ panel đang dùng, dược chất nào đư
 - [x] CPIC level + guideline
 - [x] Test `recommended`/`not_evaluated`/`no_recommendation` (27 test)
 
-**Tiếp theo (F008):**
-1. `report/build.py`: `star.csv` + recommendations → report JSON.
-2. `report/render.py`: HTML + PDF A4.
-3. Test report data/HTML/PDF.
+**F008 — đã xong:**
+- [x] `report/build.py` → report JSON
+- [x] `report/render.py` → HTML/PDF A4
+- [x] Report nhóm dược chất theo CPIC level; có disclaimer/limitations
+- [x] Test report + PDF (29 test)
+
+**Tiếp theo (F009):**
+1. Job runner nối QC → panel → CPIC → report.
+2. API status/report routes.
+3. UI htmx: upload, progress, report viewer.
 
 ---
 

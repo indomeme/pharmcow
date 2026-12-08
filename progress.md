@@ -1,31 +1,29 @@
 # Progress
 
-- **Session:** 08
-- **Phase:** code — F007 done, F008 bắt đầu
-- **Active feature:** `F008`
+- **Session:** 09
+- **Phase:** code — F008 done, F009 bắt đầu
+- **Active feature:** `F009`
 
-## Đã xong F007
+## Đã xong F008
 
-- `src/pharmcow/recommend/engine.py`: map phenotype → CPIC.
-- Chỉ 12 dược chất panel; CPIC level + guideline + PMID.
-- 3 trạng thái: `recommended`, `not_evaluated`, `no_recommendation`.
-- Không tự tạo recommendation khi bảng trả `None`.
-- 27 test pass.
+- `src/pharmcow/report/build.py`: report JSON canonical.
+- `src/pharmcow/report/render.py`: HTML + PDF A4.
+- Template: gene table, drug table nhóm theo CPIC level, limitations, disclaimer.
+- PDF mẫu: **2 trang A4**.
+- 29 test pass.
 
-## Đang làm — F008
+## Đang làm — F009
 
-1. `report/build.py`: gom panel + sample + genes + drugs thành report JSON.
-2. `report/render.py`: HTML + PDF A4.
-3. Template có disclaimer/limitations.
-4. Test build/render.
+1. `jobs/runner.py`: nối QC → panel → CPIC → report.
+2. API status/report routes.
+3. UI htmx: upload, panel, progress, report viewer.
 
 ## Tiếp theo
 
-- F008 done → F009 UI htmx.
+- F009 done → F010 test/Docker/Postgres.
 
 ## Evidence
 
-- `pixi run check` → **27 passed**.
-- 12/12 dược chất được đánh giá với phenotype bình thường.
-- `fluvoxamine` + CYP2D6 Ultrarapid → `no_recommendation`.
-- Thiếu/Indeterminate gene → `not_evaluated`.
+- `pixi run check` → **29 passed**.
+- `render_report` → `S1.html` + `S1.pdf` (22 KB, A4, 2 trang).
+- Report có `CPIC level`, disclaimer, limitations.
