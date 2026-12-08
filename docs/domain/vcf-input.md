@@ -80,8 +80,10 @@ bcftools index sample.vcf.gz           # .csi
 - Hỗ trợ **GRCh37** và **GRCh38**.
 - Detect theo:
   1. độ dài contig `chr1` (GRCh38: 248.956.422; GRCh37: 249.250.621);
-  2. `##reference` (`NCBI38`, `GRCh38`, `hg38`…);
-  3. người dùng chọn thủ công.
+  2. `##contig` có `length=` (nếu có);
+  3. text `##reference` (`GRCh38`, `hg38`, `NCBI38`, `genome-version-ncbi(38)`, `human_g1k_v37`…);
+  4. người dùng chọn thủ công.
+- VCF từ Minimac4 thường chỉ có `##contig=<ID=chr1>` **không kèm length**, nhưng có `##reference=NCBI38` — vẫn detect được.
 - Nếu không detect được → `ASSEMBLY_UNKNOWN`, yêu cầu chọn.
 - Không tự liftover.
 - Chấp nhận `chr1` hoặc `1` miễn nhất quán; pypgx xử lý prefix, nhưng app nên chuẩn hóa/ghi lại.

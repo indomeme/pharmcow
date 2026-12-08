@@ -7,7 +7,7 @@ Hướng dẫn làm việc cho coding agent. Đọc file này trước, sau đó
 - **Giai đoạn:** code (F010 đã xong, F012 demo rehearsal bắt đầu).
 - **Active feature:** `F012` — demo rehearsal and thesis evidence (xem `feature_list.json`).
 - **MVP theo panel:** pilot `antidepressants` — 12 dược chất, gene `CYP2D6` + `CYP2C19`.
-- **Đã có:** end-to-end app, job runner, htmx UI, Docker image, Postgres switch (29 test). Đang chuẩn bị demo/rehearsal. Python 3.12.16 trong pixi.
+- **Đã có:** end-to-end app, job runner, htmx UI, Docker image, Postgres switch (30 test). Đang chuẩn bị demo/rehearsal. Python 3.12.16 trong pixi.
 - **Không commit** file Excel/DATN, VCF, PDF, `data/`.
 
 ## 1. Đọc gì trước
@@ -56,7 +56,7 @@ pixi run lint
 pixi run check   # lint + format check + pytest (bắt buộc trước khi báo done)
 ```
 
-Task `check` đã có trong `pixi.toml`; `pixi run check` đã chạy được (29 test); giữ xanh khi thêm code. Không tự bịa lệnh mới; nếu thiếu task, cập nhật `pixi.toml` + `AGENTS.md`.
+Task `check` đã có trong `pixi.toml`; `pixi run check` đã chạy được (30 test); giữ xanh khi thêm code. Không tự bịa lệnh mới; nếu thiếu task, cập nhật `pixi.toml` + `AGENTS.md`.
 
 ## 3.1 Skills đã cài
 

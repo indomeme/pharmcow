@@ -5,6 +5,7 @@
 - F010 **done**; F012 **in progress**.
 - App end-to-end, Docker, Postgres đã chạy.
 - Env: Python 3.12.16, pypgx 0.27.0.
+- Assembly fix: parse raw `##reference` (`NCBI38`, `hg38`) when pysam returns None; 30 test pass.
 
 ## Đã hoàn thành
 
