@@ -14,7 +14,8 @@ Mục tiêu của tài liệu: chốt **cấu trúc codebase tối thiểu** đ�
 - **F006 đã xong:** panel runner 2 gene, gộp `star.csv`, gene fail → `callable=false`.
 - **F007 đã xong:** CPIC mapping 12 dược chất, CPIC level/guideline, `not_evaluated` khi thiếu gene.
 - **F008 đã xong:** report JSON → HTML + PDF A4 (2 trang với dữ liệu mẫu).
-- **Chưa có:** job runner/API status, UI (F009).
+- **F009 đã xong:** job runner end-to-end, status/report API, htmx UI upload/status/report.
+- **Chưa có:** Docker/Postgres verification, hardening (F010).
 - Môi trường: pixi, Python 3.12.16.
 - `./init.sh` hiện chạy `pixi install` + `pixi run check` (29 test).
 

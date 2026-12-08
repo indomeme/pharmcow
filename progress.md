@@ -1,29 +1,30 @@
 # Progress
 
-- **Session:** 09
-- **Phase:** code — F008 done, F009 bắt đầu
-- **Active feature:** `F009`
+- **Session:** 10
+- **Phase:** code — F009 done, F010 bắt đầu
+- **Active feature:** `F010`
 
-## Đã xong F008
+## Đã xong F009
 
-- `src/pharmcow/report/build.py`: report JSON canonical.
-- `src/pharmcow/report/render.py`: HTML + PDF A4.
-- Template: gene table, drug table nhóm theo CPIC level, limitations, disclaimer.
-- PDF mẫu: **2 trang A4**.
+- `jobs/runner.py`: chạy nền QC → panel → CPIC → report; reset stale runs.
+- API: `GET /runs/{id}`, `/status`, `/status-fragment`, report HTML/PDF.
+- UI htmx: form upload + drag/drop, run page, timeline, report links.
+- End-to-end test: upload → done → report/PDF/UI.
 - 29 test pass.
 
-## Đang làm — F009
+## Đang làm — F010
 
-1. `jobs/runner.py`: nối QC → panel → CPIC → report.
-2. API status/report routes.
-3. UI htmx: upload, panel, progress, report viewer.
+1. Dockerfile + `.dockerignore`.
+2. Kiểm tra Postgres switch (`PHARMCOW_DATABASE_URL`).
+3. Test/lint/docs hardening, README/runbook updates.
+4. Demo rehearsal prep.
 
 ## Tiếp theo
 
-- F009 done → F010 test/Docker/Postgres.
+- F010 done → demo rehearsal.
 
 ## Evidence
 
 - `pixi run check` → **29 passed**.
-- `render_report` → `S1.html` + `S1.pdf` (22 KB, A4, 2 trang).
-- Report có `CPIC level`, disclaimer, limitations.
+- End-to-end: upload → `/runs/{id}` done; HTML report + PDF; UI status.
+- PDF A4 2 trang.

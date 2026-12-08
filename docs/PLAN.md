@@ -172,10 +172,16 @@ Hệ thống phải hiển thị rõ panel đang dùng, dược chất nào đư
 - [x] Report nhóm dược chất theo CPIC level; có disclaimer/limitations
 - [x] Test report + PDF (29 test)
 
-**Tiếp theo (F009):**
-1. Job runner nối QC → panel → CPIC → report.
-2. API status/report routes.
-3. UI htmx: upload, progress, report viewer.
+**F009 — đã xong:**
+- [x] Job runner nối QC → panel → CPIC → report
+- [x] API status/report routes
+- [x] UI htmx: upload, progress, report viewer
+- [x] End-to-end test + UI route test (29 test)
+
+**Tiếp theo (F010):**
+1. Dockerfile chạy local.
+2. Kiểm tra Postgres switch.
+3. Test/lint/docs hardening trước demo.
 
 ---
 

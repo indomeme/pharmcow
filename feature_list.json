@@ -1,6 +1,6 @@
 {
-  "active": "F009",
-  "updated": "session-09",
+  "active": "F010",
+  "updated": "session-10",
   "features": [
     {
       "id": "F001",
@@ -158,7 +158,7 @@
       "id": "F009",
       "wp": "WP4",
       "title": "htmx UI: panel selection, upload, progress, report viewer",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "F008"
       ],
@@ -172,13 +172,13 @@
         "pixi run check",
         "pixi run smoke-ui"
       ],
-      "evidence": ""
+      "evidence": "job runner end-to-end; status/report API; htmx upload/status/report; 29 tests; A4 PDF"
     },
     {
       "id": "F010",
       "wp": "WP5",
       "title": "Tests, lint, Docker and Postgres switch docs",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "F009"
       ],
