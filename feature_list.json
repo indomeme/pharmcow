@@ -1,6 +1,6 @@
 {
-  "active": "F004",
-  "updated": "session-04",
+  "active": "F005",
+  "updated": "session-05",
   "features": [
     {
       "id": "F001",
@@ -62,7 +62,7 @@
       "id": "F004",
       "wp": "WP4",
       "title": "VCF upload and QC gate",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "F003"
       ],
@@ -74,13 +74,13 @@
       "verify": [
         "pixi run check"
       ],
-      "evidence": ""
+      "evidence": "POST /runs accepts VCF/index; QC rejects unphased/missing/no-index/unknown assembly; pixi run check: 18 tests pass"
     },
     {
       "id": "F005",
       "wp": "WP4",
       "title": "pypgx adapter and parser for one gene",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "F003",
         "F004"

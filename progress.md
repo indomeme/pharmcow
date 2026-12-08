@@ -1,34 +1,35 @@
 # Progress
 
-- **Session:** 04
-- **Phase:** code — F003 done, F004 bắt đầu
-- **Active feature:** `F004`
+- **Session:** 05
+- **Phase:** code — F004 done, F005 bắt đầu
+- **Active feature:** `F005`
 
-## Đã xong F003
+## Đã xong F004
 
-- `ruff.toml`, `pytest.ini`.
-- `src/pharmcow/`:
-  - `settings.py` (PHARMCOW_* env, SQLite/Postgres URL)
-  - `db.py` (SQLite WAL/foreign keys, `init_db`)
-  - `models.py` (`runs`, `samples`, `reports`, JSON/JSONB)
-  - `api/app.py` (`GET /healthz`, lifespan init DB)
-- Tests: `tests/unit/test_db.py`, `tests/integration/test_health.py`.
-- Verified: `pixi run check` → 3 passed; `GET /healthz` → 200; `pixi run serve` smoke OK.
+- `src/pharmcow/catalogs/panels.csv` + loader 12 dược chất.
+- `POST /runs`: upload `.vcf.gz` + index optional, tạo Run/Sample.
+- QC gate (`src/pharmcow/star/qc.py`):
+  - BGZF/index
+  - GRCh37/GRCh38
+  - fully phased
+  - missing genotype
+  - sample count / empty VCF
+- Error codes: `INPUT_*`, `ASSEMBLY_UNKNOWN`, `PANEL_UNKNOWN`.
+- Tests: panel loader, QC cases, API upload/index/error.
 
-## Đang làm — F004
+## Đang làm — F005
 
-1. Panel catalog loader (`src/pharmcow/catalogs/panels.csv`).
-2. Tạo fixture synthetic + ghi nguồn public (xem `docs/engineering/test-data.md`).
-3. Upload VCF + index endpoint.
-4. QC gate: no index, assembly, unphased, missing, sample count, empty.
-5. Error code + tests cho từng case.
+1. pypgx adapter chạy 1 gene.
+2. Parse `results.zip` → `star.csv`.
+3. Smoke test với fixture phased.
 
 ## Tiếp theo
 
-- F004 done → F005 pypgx adapter 1 gene.
+- F005 done → F006 chạy panel 2 gene.
 
 ## Evidence
 
-- `./init.sh` → docs ok; pixi install; check 3 passed.
-- `pixi run serve` → `GET /healthz` 200.
-- `PRAGMA foreign_keys=1`; tables `runs/samples/reports`.
+- `pixi run check` → **18 passed**.
+- Valid upload → `202`, Run `queued`, sample `S1`.
+- Unphased/missing/no-index/unknown assembly → 400 với code tương ứng.
+- Panel unknown → 422 `PANEL_UNKNOWN`.

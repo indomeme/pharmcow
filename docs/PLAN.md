@@ -145,11 +145,16 @@ Hệ thống phải hiển thị rõ panel đang dùng, dược chất nào đư
 - [x] `src/pharmcow/` scaffold + SQLite models
 - [x] `GET /healthz`, `pixi run check` (3 test)
 
-**Tiếp theo (F004):**
-1. Panel catalog loader + upload endpoint.
-2. QC gate: index/assembly/phasing/missing.
-3. Error codes + test cho từng case lỗi.
-4. `pixi run check` xanh; cập nhật state.
+**F004 — đã xong:**
+- [x] Panel catalog loader + `POST /runs` upload VCF/index
+- [x] QC gate: index/assembly/phasing/missing/sample count
+- [x] Error codes + test cho từng case
+- [x] `pixi run check` (18 test)
+
+**Tiếp theo (F005):**
+1. pypgx adapter chạy 1 gene.
+2. Parse `results.zip` → `star.csv`.
+3. Test/smoke với fixture; cập nhật state.
 
 ---
 

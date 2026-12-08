@@ -9,9 +9,10 @@ Mục tiêu của tài liệu: chốt **cấu trúc codebase tối thiểu** đ�
 ## 0. Trạng thái triển khai
 
 - **F003 đã xong:** scaffold `src/pharmcow/`, SQLite models, `GET /healthz`, test DB/health.
-- **Chưa có:** upload, QC, pypgx adapter, CPIC mapping, report, UI (F004+).
+- **F004 đã xong:** panel catalog, `POST /runs`, upload VCF/index, QC gate (phased/missing/index/assembly/sample count).
+- **Chưa có:** pypgx adapter, CPIC mapping, report, UI (F005+).
 - Môi trường: pixi, Python 3.12.16.
-- `./init.sh` hiện chạy `pixi install` + `pixi run check` (3 test).
+- `./init.sh` hiện chạy `pixi install` + `pixi run check` (18 test).
 
 ---
 
