@@ -6,6 +6,7 @@
 |---|---|---|
 | [PLAN.md](PLAN.md) | ✅ | Phạm vi, mục tiêu, 5 work package, milestone, tiêu chí, rủi ro |
 | [product/prd.md](product/prd.md) | ✅ WP1 | User story, yêu cầu chức năng, acceptance, non-goals |
+| [product/demo-plan.md](product/demo-plan.md) | ✅ | Lộ trình 8 tuần, demo script, checklist, Q&A hội đồng |
 | [domain/pgx.md](domain/pgx.md) | ✅ WP1 | Star allele, phenotype, CPIC, pypgx, công cụ khác, giới hạn |
 | [domain/vcf-input.md](domain/vcf-input.md) | ✅ WP1 | Yêu cầu VCF phased/indexed, QC gate, lỗi đầu vào |
 | [contracts/panel-catalog.md](contracts/panel-catalog.md) | ✅ F002 | Panel antidepressants: 12 dược chất, gene, schema CSV |
