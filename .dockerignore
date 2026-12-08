@@ -1,0 +1,15 @@
+.git
+.gitignore
+.agents
+.claude
+.pixi
+.pixi-cache
+.venv
+data
+docs
+tests
+__pycache__
+.pytest_cache
+.ruff_cache
+*.xlsx
+review-*.diff

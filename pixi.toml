@@ -36,6 +36,7 @@ XDG_CACHE_HOME = ".pixi/cache"
 
 [tasks]
 serve = "uvicorn pharmcow.api.app:app --reload --host 127.0.0.1 --port 8000"
+serve-prod = "uvicorn pharmcow.api.app:app --host 0.0.0.0 --port 8000"
 test = "pytest -q"
 lint = "ruff check ."
 format = "ruff format ."
