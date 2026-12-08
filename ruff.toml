@@ -1,0 +1,15 @@
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+include = ["src/**/*.py", "tests/**/*.py"]
+
+[lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "C4", "N", "RUF"]
+ignore = ["E501"]
+
+[lint.isort]
+known-first-party = ["pharmcow"]
+
+[format]
+quote-style = "double"
+indent-style = "space"
