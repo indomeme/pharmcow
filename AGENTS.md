@@ -57,6 +57,16 @@ pixi run check   # lint + format check + pytest (bắt buộc trước khi báo 
 
 Task `check` đã có trong `pixi.toml`; `F003` phải đảm bảo `pixi run check` chạy được khi có code. Không tự bịa lệnh mới; nếu thiếu task, cập nhật `pixi.toml` + `AGENTS.md`.
 
+## 3.1 Skills đã cài
+
+Project-level trong `.agents/skills/` (khóa bởi `skills-lock.json`):
+
+- `fastapi` — pattern FastAPI/Pydantic. **Bỏ qua** phần khuyên dùng uv, FastAPI Cloud, SQLModel; dự án dùng pixi và local.
+- `htmx` — pattern UI htmx/Jinja2.
+- `pytest-coverage` — coverage; **không** đặt mục tiêu 100%, chỉ dùng để tìm phần thiếu quan trọng. `pytest-cov` đã có trong pixi.
+
+`docker-development`, `harness-creator`, `git-commit` là skill có sẵn, không nằm trong repo.
+
 ## 4. Cấu trúc repo (dự kiến)
 
 ```
@@ -68,6 +78,9 @@ session-handoff.md
 init.sh
 pixi.toml
 pixi.lock
+skills-lock.json
+.agents/skills/        # fastapi, htmx, pytest-coverage
+.claude/skills/        # symlink tới .agents/skills
 docs/
   PLAN.md
   product/prd.md

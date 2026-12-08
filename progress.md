@@ -29,7 +29,8 @@ MVP chạy theo **panel** thay vì toàn bộ 58 gene:
 - `docs/contracts/panel-catalog.md`: schema CSV + 12 dòng pilot.
 - `feature_list.json`, `AGENTS.md`, `README.md`, `docs/README.md` cập nhật theo panel.
 - Harness: `AGENTS.md`, `CLAUDE.md`, `init.sh`, `progress.md`, `session-handoff.md`.
-- `pixi.toml` + `pixi.lock`: Python 3.12.16, pypgx 0.27.0, pandas 2.3.3, pysam, bcftools, FastAPI, WeasyPrint, Ruff, pytest.
+- `pixi.toml` + `pixi.lock`: Python 3.12.16, pypgx 0.27.0, pandas 2.3.3, pysam, bcftools, FastAPI, WeasyPrint, Ruff, pytest, pytest-cov.
+- Project skills: `fastapi`, `htmx`, `pytest-coverage` trong `.agents/skills/` + `skills-lock.json`.
 
 ## Tiếp theo
 

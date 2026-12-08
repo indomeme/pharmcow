@@ -7,6 +7,7 @@
   (12 dược chất, gene `CYP2D6` + `CYP2C19`).
 - `F002` đang active: architecture/ADRs/contracts còn lại.
 - Env: Python 3.12.16, pypgx 0.27.0, pandas 2.3.3, pysam 0.24.1, bcftools 1.25.
+- Skills project-level: `fastapi`, `htmx`, `pytest-coverage` (xem `AGENTS.md` §3.1).
 - `pixi.toml`/`pixi.lock` đã có, env đã cài; chưa có `src/`/`tests/`.
 
 ## Đã hoàn thành trong phiên

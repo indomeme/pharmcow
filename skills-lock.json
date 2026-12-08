@@ -1,0 +1,26 @@
+{
+  "skills": {
+    "fastapi": {
+      "commit": "0124309edd2a59c8413716739e267c4f4e6e2d14",
+      "computedHash": "141f0146e357365d518029ccc74e5b0a256f9a352573c65856780995d1bea52c",
+      "skillPath": "fastapi/.agents/skills/fastapi/SKILL.md",
+      "source": "fastapi/fastapi",
+      "sourceType": "github"
+    },
+    "htmx": {
+      "commit": "7682ca77710e0971eab4e0ae5dddfa281aea0ba5",
+      "computedHash": "460d4a7534d1b34584c836603c8fa60be9ad37550f9e04c99a33d51d7425a881",
+      "skillPath": "htmx/SKILL.md",
+      "source": "Mindrally/skills",
+      "sourceType": "github"
+    },
+    "pytest-coverage": {
+      "commit": "ddc1b0bf3722e2e08edf8178bf9a53b7b72f3268",
+      "computedHash": "5ebf8e7f62e91d2d6a41517055be778fc7bf962dd710a556a9b6c1216b511b07",
+      "skillPath": "skills/pytest-coverage/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
