@@ -1,0 +1,13 @@
+panel_id,panel_name,disease_group,drug_class,drug,genes,source,source_version,active
+antidepressants,Antidepressants,Depression,SSRI,citalopram,CYP2C19,pypgx-recommendation-table,0.27.0,true
+antidepressants,Antidepressants,Depression,SSRI,escitalopram,CYP2C19,pypgx-recommendation-table,0.27.0,true
+antidepressants,Antidepressants,Depression,SSRI,fluvoxamine,CYP2D6,pypgx-recommendation-table,0.27.0,true
+antidepressants,Antidepressants,Depression,SSRI,paroxetine,CYP2D6,pypgx-recommendation-table,0.27.0,true
+antidepressants,Antidepressants,Depression,SSRI,sertraline,CYP2C19,pypgx-recommendation-table,0.27.0,true
+antidepressants,Antidepressants,Depression,TCA,amitriptyline,CYP2C19;CYP2D6,pypgx-recommendation-table,0.27.0,true
+antidepressants,Antidepressants,Depression,TCA,clomipramine,CYP2C19;CYP2D6,pypgx-recommendation-table,0.27.0,true
+antidepressants,Antidepressants,Depression,TCA,desipramine,CYP2D6,pypgx-recommendation-table,0.27.0,true
+antidepressants,Antidepressants,Depression,TCA,doxepin,CYP2C19;CYP2D6,pypgx-recommendation-table,0.27.0,true
+antidepressants,Antidepressants,Depression,TCA,imipramine,CYP2C19;CYP2D6,pypgx-recommendation-table,0.27.0,true
+antidepressants,Antidepressants,Depression,TCA,nortriptyline,CYP2D6,pypgx-recommendation-table,0.27.0,true
+antidepressants,Antidepressants,Depression,TCA,trimipramine,CYP2C19;CYP2D6,pypgx-recommendation-table,0.27.0,true

@@ -20,6 +20,7 @@ class Settings(BaseSettings):
     panel_id: str = "antidepressants"
     max_workers: int = 1
     pypgx_threads: int = 4
+    max_samples: int = 96
 
     host: str = "127.0.0.1"
     port: int = 8000

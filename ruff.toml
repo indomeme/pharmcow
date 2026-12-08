@@ -8,7 +8,7 @@ select = ["E", "F", "W", "I", "UP", "B", "SIM", "C4", "N", "RUF"]
 ignore = ["E501"]
 
 [lint.isort]
-known-first-party = ["pharmcow"]
+known-first-party = ["pharmcow", "tests"]
 
 [format]
 quote-style = "double"
