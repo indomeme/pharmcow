@@ -156,10 +156,15 @@ Hệ thống phải hiển thị rõ panel đang dùng, dược chất nào đư
 - [x] Parse `results.zip` → `star.csv`
 - [x] Smoke test pypgx + parser (21 test)
 
-**Tiếp theo (F006):**
-1. Chạy panel `CYP2D6` + `CYP2C19`.
-2. Gộp `star.csv`, xử lý gene không gọi được.
-3. Benchmark panel; cập nhật state.
+**F006 — đã xong:**
+- [x] Chạy panel `CYP2D6` + `CYP2C19`
+- [x] Gộp `star.csv`, gene fail → `callable=false`
+- [x] Benchmark panel (~3.9s/sample, 23 test)
+
+**Tiếp theo (F007):**
+1. Map phenotype → CPIC cho 12 dược chất.
+2. Thêm CPIC level + guideline.
+3. Test `recommended`/`not_evaluated`/`no_recommendation`.
 
 ---
 

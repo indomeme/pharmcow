@@ -1,6 +1,6 @@
 {
-  "active": "F006",
-  "updated": "session-06",
+  "active": "F007",
+  "updated": "session-07",
   "features": [
     {
       "id": "F001",
@@ -100,7 +100,7 @@
       "id": "F006",
       "wp": "WP4",
       "title": "Run panel genes (antidepressants: CYP2D6, CYP2C19)",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "F005"
       ],
@@ -114,13 +114,13 @@
         "pixi run check",
         "pixi run benchmark"
       ],
-      "evidence": ""
+      "evidence": "run_panel over CYP2C19/CYP2D6; 2-gene synthetic run 3.93s; failed gene -> callable=false; pixi run check 23 tests"
     },
     {
       "id": "F007",
       "wp": "WP4",
       "title": "CPIC recommendation mapping",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "F005"
       ],
