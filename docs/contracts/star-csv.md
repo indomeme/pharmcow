@@ -46,8 +46,8 @@ SAMPLE2,CYP2C19,*1/*1,Normal Metabolizer,true
 
 1. Mỗi cặp `(sample_id, gene)` chỉ xuất hiện một lần.
 2. Mọi gene trong panel phải có dòng, kể cả khi không gọi được.
-3. `callable = true` ⇒ `diplotype` không rỗng và `phenotype` không phải `Indeterminate`.
-4. `callable = false` ⇒ `diplotype = ""`, `phenotype = "Indeterminate"`.
+3. `callable = true` ⇒ `diplotype` không rỗng. `phenotype` **có thể** là `Indeterminate` nếu pypgx gọi được diplotype nhưng chưa đủ chắc chắn về phenotype.
+4. `callable = false` ⇒ `diplotype = ""`, `phenotype = "Indeterminate"` (pypgx không trả genotype).
 5. Không tự suy phenotype từ genotype nếu pypgx không trả.
 6. Không đổi casing/thuật ngữ phenotype; giữ nguyên theo pypgx/CPIC.
 7. UTF-8, dấu phẩy, không có index column.

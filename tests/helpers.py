@@ -54,3 +54,23 @@ def write_vcf(
         plain.unlink()
 
     return path
+
+
+def write_cyp4f2_vcf(path: Path, genotype: str = "0|1") -> Path:
+    """Tiny CYP4F2 GRCh38 VCF used to exercise the pypgx adapter."""
+    lines = [
+        "##fileformat=VCFv4.2",
+        "##reference=GRCh38",
+        "##contig=<ID=19,length=58617616>",
+        '##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">',
+        "#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tA",
+        f"19\t15897578\t.\tA\tC\t.\t.\t.\tGT\t{genotype}",
+        "",
+    ]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    plain = path.with_name(path.name.removesuffix(".gz"))
+    plain.write_text("\n".join(lines), encoding="utf-8")
+    pysam.tabix_compress(str(plain), str(path), force=True)
+    plain.unlink()
+    pysam.tabix_index(str(path), preset="vcf", force=True)
+    return path
