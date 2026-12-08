@@ -8,7 +8,7 @@ CPIC recommendations → HTML/PDF report, scoped by a drug/gene panel
 
 ## Trạng thái
 
-Đang ở giai đoạn **code**: F003-F009 (app, upload, QC, pypgx panel, CPIC, report, UI) đã xong; F010 (Docker/Postgres/tests) là bước tiếp theo.
+Đang ở giai đoạn **code**: F003-F010 (app, upload, QC, pypgx panel, CPIC, report, UI, Docker, Postgres) đã xong; F012 (demo rehearsal) là bước tiếp theo.
 
 - Kế hoạch: [`docs/PLAN.md`](docs/PLAN.md)
 - PRD: [`docs/product/prd.md`](docs/product/prd.md)
@@ -19,11 +19,22 @@ CPIC recommendations → HTML/PDF report, scoped by a drug/gene panel
 - Làm việc với agent: [`AGENTS.md`](AGENTS.md), [`feature_list.json`](feature_list.json),
   [`progress.md`](progress.md), [`session-handoff.md`](session-handoff.md)
 
+## Docker
+
+```bash
+docker build -t pharmcow .
+docker volume create pharmcow-data
+docker run --rm -p 127.0.0.1:8000:8000 -v pharmcow-data:/app/data pharmcow
+```
+
+Mở <http://127.0.0.1:8000>. Image chạy bằng user `appuser`, có healthcheck `/healthz`.
+
 ## Môi trường
 
 - Python **3.12.16** (pin trong `pixi.toml`).
 - `pixi.lock` đã khóa dependency.
 - `pixi run check` = `ruff check` + `ruff format --check` + `pytest`.
+- `pixi run serve-prod` = Uvicorn bind `0.0.0.0:8000` (dùng trong Docker).
 
 ```bash
 pixi install

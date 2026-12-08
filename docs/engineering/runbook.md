@@ -89,24 +89,40 @@ Log:
 data/runs/{run_id}/logs/{gene}.log
 ```
 
-## 8. Postgres (optional)
+## 8. Docker
 
 ```bash
-pixi install
+docker build -t pharmcow .
+docker volume create pharmcow-data
+docker run --rm -p 127.0.0.1:8000:8000 -v pharmcow-data:/app/data pharmcow
+```
+
+- Image dùng `pixi install --locked`, user `appuser`, healthcheck `/healthz`.
+- Data nằm trong volume `/app/data`; bỏ volume để chạy ephemeral.
+- Đã kiểm chứng: build OK, `/healthz` 200, upload panel → report PDF A4 2 trang.
+
+## 9. Postgres (optional)
+
+```bash
+docker run --name pharmcow-pg -e POSTGRES_USER=pharmcow \
+  -e POSTGRES_PASSWORD=pharmcow -e POSTGRES_DB=pharmcow \
+  -p 127.0.0.1:5432:5432 -d postgres:16-alpine
+
 export PHARMCOW_DATABASE_URL='postgresql+psycopg://pharmcow:pharmcow@127.0.0.1:5432/pharmcow'
 pixi run serve
 ```
 
-- Schema tạo bằng `create_all` (MVP).
+- Schema tạo bằng `create_all` (MVP); bảng `runs`, `samples`, `reports`.
+- Đã kiểm chứng: upload → done → report trên Postgres.
 - File VCF/PDF vẫn ở `data/`; nhiều instance cần shared storage.
 
-## 9. Dọn dẹp
+## 10. Dọn dẹp
 
 - Xóa run qua UI (F010) hoặc xóa thủ công:
   - DB record `runs`, `samples`, `reports`.
   - thư mục `data/uploads/{run_id}`, `data/runs/{run_id}`, `data/reports/{run_id}`.
 
-## 10. Giới hạn
+## 11. Giới hạn
 
 - Research/educational only; không dùng cho lâm sàng.
 - Không hỗ trợ VCF unphased, HLA, CNV/SV.

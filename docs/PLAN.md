@@ -178,10 +178,16 @@ Hệ thống phải hiển thị rõ panel đang dùng, dược chất nào đư
 - [x] UI htmx: upload, progress, report viewer
 - [x] End-to-end test + UI route test (29 test)
 
-**Tiếp theo (F010):**
-1. Dockerfile chạy local.
-2. Kiểm tra Postgres switch.
-3. Test/lint/docs hardening trước demo.
+**F010 — đã xong:**
+- [x] Dockerfile + `.dockerignore`, image chạy local
+- [x] Postgres switch verified (bảng runs/samples/reports)
+- [x] Test/lint/docs hardening
+- [x] PDF A4 2 trang trong container
+
+**Tiếp theo (F012):**
+1. Chạy demo 3 lần, chụp màn hình/PDF.
+2. Chuẩn bị backup offline.
+3. Viết test report/evidence cho hội đồng.
 
 ---
 

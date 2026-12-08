@@ -1,30 +1,30 @@
 # Progress
 
-- **Session:** 10
-- **Phase:** code — F009 done, F010 bắt đầu
-- **Active feature:** `F010`
+- **Session:** 11
+- **Phase:** code — F010 done, F012 demo preparation
+- **Active feature:** `F012`
 
-## Đã xong F009
+## Đã xong F010
 
-- `jobs/runner.py`: chạy nền QC → panel → CPIC → report; reset stale runs.
-- API: `GET /runs/{id}`, `/status`, `/status-fragment`, report HTML/PDF.
-- UI htmx: form upload + drag/drop, run page, timeline, report links.
-- End-to-end test: upload → done → report/PDF/UI.
+- `Dockerfile` (pixi 0.81.0 pinned digest, user `appuser`, healthcheck).
+- `.dockerignore`, `.env.example`.
+- Docker image build OK; `/healthz` 200; upload → PDF A4 2 trang trong container.
+- Postgres switch: upload → done → report; bảng `runs/samples/reports`.
 - 29 test pass.
 
-## Đang làm — F010
+## Đang làm — F012
 
-1. Dockerfile + `.dockerignore`.
-2. Kiểm tra Postgres switch (`PHARMCOW_DATABASE_URL`).
-3. Test/lint/docs hardening, README/runbook updates.
-4. Demo rehearsal prep.
+1. Chạy demo 3 lần, chụp màn hình/PDF.
+2. Viết evidence: commands, outputs, benchmark, known limits.
+3. Chuẩn bị backup offline và Q&A.
 
 ## Tiếp theo
 
-- F010 done → demo rehearsal.
+- Demo rehearsal; sau đó thesis/report.
 
 ## Evidence
 
-- `pixi run check` → **29 passed**.
-- End-to-end: upload → `/runs/{id}` done; HTML report + PDF; UI status.
-- PDF A4 2 trang.
+- `docker build` OK; container health 200.
+- Container run: done; PDF 2 trang A4.
+- Postgres run: done; 3 bảng.
+- `pixi run check` → 29 passed.

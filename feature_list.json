@@ -1,6 +1,6 @@
 {
-  "active": "F010",
-  "updated": "session-10",
+  "active": "F012",
+  "updated": "session-11",
   "features": [
     {
       "id": "F001",
@@ -178,7 +178,7 @@
       "id": "F010",
       "wp": "WP5",
       "title": "Tests, lint, Docker and Postgres switch docs",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "F009"
       ],
@@ -191,7 +191,7 @@
         "pixi run check",
         "docker build ."
       ],
-      "evidence": ""
+      "evidence": "Docker build/run OK (health + upload + PDF A4 2 pages); Postgres run done with runs/samples/reports; 29 tests"
     },
     {
       "id": "F011",
@@ -211,6 +211,25 @@
       "verify": [
         "pixi run check",
         "pixi run benchmark"
+      ],
+      "evidence": ""
+    },
+    {
+      "id": "F012",
+      "wp": "WP5",
+      "title": "Demo rehearsal and thesis evidence",
+      "status": "in_progress",
+      "depends_on": [
+        "F010"
+      ],
+      "acceptance": [
+        "Demo script run 3 times from a clean start",
+        "Screenshots/PDF/offline backup prepared",
+        "Evidence document with commands, outputs, benchmark",
+        "Known limitations and Q&A prepared"
+      ],
+      "verify": [
+        "pixi run check"
       ],
       "evidence": ""
     }

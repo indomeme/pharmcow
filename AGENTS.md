@@ -4,10 +4,10 @@ Hướng dẫn làm việc cho coding agent. Đọc file này trước, sau đó
 
 ## 0. Trạng thái hiện tại
 
-- **Giai đoạn:** code (F009 đã xong, F010 bắt đầu).
-- **Active feature:** `F010` — tests, Docker, Postgres switch (xem `feature_list.json`).
+- **Giai đoạn:** code (F010 đã xong, F012 demo rehearsal bắt đầu).
+- **Active feature:** `F012` — demo rehearsal and thesis evidence (xem `feature_list.json`).
 - **MVP theo panel:** pilot `antidepressants` — 12 dược chất, gene `CYP2D6` + `CYP2C19`.
-- **Đã có:** end-to-end upload → QC → pypgx panel → CPIC → HTML/PDF, job runner, htmx UI (29 test). Còn Docker/Postgres/test hardening. Python 3.12.16 trong pixi.
+- **Đã có:** end-to-end app, job runner, htmx UI, Docker image, Postgres switch (29 test). Đang chuẩn bị demo/rehearsal. Python 3.12.16 trong pixi.
 - **Không commit** file Excel/DATN, VCF, PDF, `data/`.
 
 ## 1. Đọc gì trước
@@ -99,8 +99,8 @@ docs/
     testing.md
     runbook.md
   tasks/               # F004+
-src/pharmcow/          # F003-F009 done
-tests/                 # F003-F009 done
+src/pharmcow/          # F003-F010 done
+tests/                 # F003-F010 done
 data/                  # local only, gitignored
 ```
 

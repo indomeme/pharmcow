@@ -15,7 +15,8 @@ Mục tiêu của tài liệu: chốt **cấu trúc codebase tối thiểu** đ�
 - **F007 đã xong:** CPIC mapping 12 dược chất, CPIC level/guideline, `not_evaluated` khi thiếu gene.
 - **F008 đã xong:** report JSON → HTML + PDF A4 (2 trang với dữ liệu mẫu).
 - **F009 đã xong:** job runner end-to-end, status/report API, htmx UI upload/status/report.
-- **Chưa có:** Docker/Postgres verification, hardening (F010).
+- **F010 đã xong:** Docker image + Postgres switch verified.
+- **Chưa có:** demo rehearsal/thesis evidence (F012).
 - Môi trường: pixi, Python 3.12.16.
 - `./init.sh` hiện chạy `pixi install` + `pixi run check` (29 test).
 

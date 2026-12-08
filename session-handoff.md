@@ -1,29 +1,31 @@
-# Session handoff — 10
+# Session handoff — 11
 
 ## Trạng thái
 
-- F009 **done**; F010 **in progress**.
-- App chạy end-to-end từ UI.
+- F010 **done**; F012 **in progress**.
+- App end-to-end, Docker, Postgres đã chạy.
 - Env: Python 3.12.16, pypgx 0.27.0.
 
 ## Đã hoàn thành
 
-- Job runner + reset stale runs.
-- API status/report HTML/PDF.
-- UI htmx upload/status/report.
+- Dockerfile + dockerignore + env example.
+- Docker image and Postgres verification.
 - 29 test pass.
 
 ## Việc tiếp theo
 
-1. Dockerfile + `.dockerignore`.
-2. Postgres switch verification.
-3. README/runbook/Demo rehearsal.
+1. Demo rehearsal 3 lần.
+2. Screenshots/PDF/backup.
+3. Evidence + Q&A.
 
 ## Lệnh đã chạy
 
 ```bash
 ./init.sh
-pixi run check   # 29 passed
+pixi run check
+docker build -t pharmcow:dev .
+# container /healthz 200; upload -> PDF 2 trang
+# Postgres upload -> done; bảng runs/samples/reports
 ```
 
 ## Blocker / câu hỏi mở
