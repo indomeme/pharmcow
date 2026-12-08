@@ -161,10 +161,15 @@ Hệ thống phải hiển thị rõ panel đang dùng, dược chất nào đư
 - [x] Gộp `star.csv`, gene fail → `callable=false`
 - [x] Benchmark panel (~3.9s/sample, 23 test)
 
-**Tiếp theo (F007):**
-1. Map phenotype → CPIC cho 12 dược chất.
-2. Thêm CPIC level + guideline.
-3. Test `recommended`/`not_evaluated`/`no_recommendation`.
+**F007 — đã xong:**
+- [x] Map phenotype → CPIC cho 12 dược chất
+- [x] CPIC level + guideline
+- [x] Test `recommended`/`not_evaluated`/`no_recommendation` (27 test)
+
+**Tiếp theo (F008):**
+1. `report/build.py`: `star.csv` + recommendations → report JSON.
+2. `report/render.py`: HTML + PDF A4.
+3. Test report data/HTML/PDF.
 
 ---
 

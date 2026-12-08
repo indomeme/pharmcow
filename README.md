@@ -8,7 +8,7 @@ CPIC recommendations → HTML/PDF report, scoped by a drug/gene panel
 
 ## Trạng thái
 
-Đang ở giai đoạn **code**: F003/F004 (app, upload, QC), F005 (pypgx 1 gene), F006 (panel 2 gene) đã xong; F007 (CPIC) là bước tiếp theo.
+Đang ở giai đoạn **code**: F003-F007 (app, upload, QC, pypgx panel, CPIC) đã xong; F008 (report) là bước tiếp theo.
 
 - Kế hoạch: [`docs/PLAN.md`](docs/PLAN.md)
 - PRD: [`docs/product/prd.md`](docs/product/prd.md)

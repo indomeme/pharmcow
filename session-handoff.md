@@ -1,28 +1,27 @@
-# Session handoff — 07
+# Session handoff — 08
 
 ## Trạng thái
 
-- F006 **done**; F007 **in progress**.
-- Đã có panel runner 2 gene; chưa CPIC/report.
+- F007 **done**; F008 **in progress**.
+- Đã có pypgx panel + CPIC; chưa report.
 - Env: Python 3.12.16, pypgx 0.27.0.
 
 ## Đã hoàn thành
 
-- `panel_runner.py` + test mock/real pypgx.
-- Timing: 3.93s/sample cho 2 gene.
-- 23 test pass.
+- `recommend/engine.py`, `DrugRecommendation`.
+- CPIC mapping 12 dược chất; 27 test.
 
 ## Việc tiếp theo
 
-1. `recommend/engine.py`: phenotype → CPIC, chỉ 12 dược chất panel.
-2. Report data tối thiểu (JSON) cho F008.
-3. Test 3 trạng thái: recommended/not_evaluated/no_recommendation.
+1. `report/build.py` → report JSON.
+2. `report/render.py` → HTML/PDF.
+3. Test report + PDF.
 
 ## Lệnh đã chạy
 
 ```bash
 ./init.sh
-pixi run check   # 23 passed
+pixi run check   # 27 passed
 ```
 
 ## Blocker / câu hỏi mở

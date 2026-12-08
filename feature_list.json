@@ -1,6 +1,6 @@
 {
-  "active": "F007",
-  "updated": "session-07",
+  "active": "F008",
+  "updated": "session-08",
   "features": [
     {
       "id": "F001",
@@ -120,7 +120,7 @@
       "id": "F007",
       "wp": "WP4",
       "title": "CPIC recommendation mapping",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "F005"
       ],
@@ -132,13 +132,13 @@
       "verify": [
         "pixi run check"
       ],
-      "evidence": ""
+      "evidence": "build_recommendations for 12 panel drugs; CPIC level/guideline; recommended/not_evaluated/no_recommendation; pixi run check 27 tests"
     },
     {
       "id": "F008",
       "wp": "WP4",
       "title": "Report data, HTML and PDF",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "F006",
         "F007"

@@ -12,9 +12,10 @@ Mục tiêu của tài liệu: chốt **cấu trúc codebase tối thiểu** đ�
 - **F004 đã xong:** panel catalog, `POST /runs`, upload VCF/index, QC gate.
 - **F005 đã xong:** pypgx adapter 1 gene + parser `results.zip` → `star.csv`.
 - **F006 đã xong:** panel runner 2 gene, gộp `star.csv`, gene fail → `callable=false`.
-- **Chưa có:** CPIC mapping, report, UI (F007+).
+- **F007 đã xong:** CPIC mapping 12 dược chất, CPIC level/guideline, `not_evaluated` khi thiếu gene.
+- **Chưa có:** report, UI (F008+).
 - Môi trường: pixi, Python 3.12.16.
-- `./init.sh` hiện chạy `pixi install` + `pixi run check` (23 test).
+- `./init.sh` hiện chạy `pixi install` + `pixi run check` (27 test).
 
 ---
 
