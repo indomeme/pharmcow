@@ -1,6 +1,6 @@
 {
-  "active": "F005",
-  "updated": "session-05",
+  "active": "F006",
+  "updated": "session-06",
   "features": [
     {
       "id": "F001",
@@ -80,7 +80,7 @@
       "id": "F005",
       "wp": "WP4",
       "title": "pypgx adapter and parser for one gene",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "F003",
         "F004"
@@ -94,13 +94,13 @@
         "pixi run check",
         "pixi run smoke"
       ],
-      "evidence": ""
+      "evidence": "pypgx 0.27 adapter + results.zip parser; smoke CYP4F2; pixi run check: 21 tests pass"
     },
     {
       "id": "F006",
       "wp": "WP4",
       "title": "Run panel genes (antidepressants: CYP2D6, CYP2C19)",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "F005"
       ],

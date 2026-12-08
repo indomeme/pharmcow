@@ -4,10 +4,10 @@ Hướng dẫn làm việc cho coding agent. Đọc file này trước, sau đó
 
 ## 0. Trạng thái hiện tại
 
-- **Giai đoạn:** code (F004 đã xong, F005 bắt đầu).
-- **Active feature:** `F005` — pypgx adapter + parser 1 gene (xem `feature_list.json`).
+- **Giai đoạn:** code (F005 đã xong, F006 bắt đầu).
+- **Active feature:** `F006` — chạy panel `CYP2D6` + `CYP2C19` (xem `feature_list.json`).
 - **MVP theo panel:** pilot `antidepressants` — 12 dược chất, gene `CYP2D6` + `CYP2C19`.
-- **Đã có:** FastAPI + SQLite + `/healthz`, upload VCF + QC gate (18 test). Chưa có pypgx/CPIC/report. Python 3.12.16 trong pixi.
+- **Đã có:** FastAPI + SQLite + `/healthz`, upload + QC, pypgx adapter/parser 1 gene (21 test). Chưa có panel runner/CPIC/report. Python 3.12.16 trong pixi.
 - **Không commit** file Excel/DATN, VCF, PDF, `data/`.
 
 ## 1. Đọc gì trước
@@ -56,7 +56,7 @@ pixi run lint
 pixi run check   # lint + format check + pytest (bắt buộc trước khi báo done)
 ```
 
-Task `check` đã có trong `pixi.toml`; `pixi run check` đã chạy được (18 test); giữ xanh khi thêm code. Không tự bịa lệnh mới; nếu thiếu task, cập nhật `pixi.toml` + `AGENTS.md`.
+Task `check` đã có trong `pixi.toml`; `pixi run check` đã chạy được (21 test); giữ xanh khi thêm code. Không tự bịa lệnh mới; nếu thiếu task, cập nhật `pixi.toml` + `AGENTS.md`.
 
 ## 3.1 Skills đã cài
 
@@ -99,8 +99,8 @@ docs/
     testing.md
     runbook.md
   tasks/               # F004+
-src/pharmcow/          # F003/F004 done
-tests/                 # F003/F004 done
+src/pharmcow/          # F003-F005 done
+tests/                 # F003-F005 done
 data/                  # local only, gitignored
 ```
 

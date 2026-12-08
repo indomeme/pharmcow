@@ -1,35 +1,30 @@
 # Progress
 
-- **Session:** 05
-- **Phase:** code — F004 done, F005 bắt đầu
-- **Active feature:** `F005`
+- **Session:** 06
+- **Phase:** code — F005 done, F006 bắt đầu
+- **Active feature:** `F006`
 
-## Đã xong F004
+## Đã xong F005
 
-- `src/pharmcow/catalogs/panels.csv` + loader 12 dược chất.
-- `POST /runs`: upload `.vcf.gz` + index optional, tạo Run/Sample.
-- QC gate (`src/pharmcow/star/qc.py`):
-  - BGZF/index
-  - GRCh37/GRCh38
-  - fully phased
-  - missing genotype
-  - sample count / empty VCF
-- Error codes: `INPUT_*`, `ASSEMBLY_UNKNOWN`, `PANEL_UNKNOWN`.
-- Tests: panel loader, QC cases, API upload/index/error.
+- `src/pharmcow/star/pypgx_runner.py`: chạy `pypgx run-chip-pipeline` 1 gene.
+- `src/pharmcow/star/parse.py`: `results.zip` → `StarCall` + `star.csv`.
+- `src/pharmcow/schemas.py`: `StarCall`.
+- Test: parser unit + pypgx smoke (CYP4F2).
+- Cập nhật contract `star-csv.md`: `callable=true` khi có diplotype; phenotype có thể `Indeterminate`.
 
-## Đang làm — F005
+## Đang làm — F006
 
-1. pypgx adapter chạy 1 gene.
-2. Parse `results.zip` → `star.csv`.
-3. Smoke test với fixture phased.
+1. Chạy panel `CYP2D6` + `CYP2C19`.
+2. Gộp `star.csv` nhiều gene.
+3. Gene fail/không callable → row `callable=false`.
+4. Benchmark panel; test.
 
 ## Tiếp theo
 
-- F005 done → F006 chạy panel 2 gene.
+- F006 done → F007 CPIC mapping 12 dược chất.
 
 ## Evidence
 
-- `pixi run check` → **18 passed**.
-- Valid upload → `202`, Run `queued`, sample `S1`.
-- Unphased/missing/no-index/unknown assembly → 400 với code tương ứng.
-- Panel unknown → 422 `PANEL_UNKNOWN`.
+- `pixi run check` → **21 passed**.
+- pypgx CYP4F2 smoke: `results.zip` + `star.csv` parse được.
+- `star.csv` contract: 5 cột; `callable` bool.

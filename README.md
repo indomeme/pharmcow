@@ -8,7 +8,7 @@ CPIC recommendations → HTML/PDF report, scoped by a drug/gene panel
 
 ## Trạng thái
 
-Đang ở giai đoạn **code**: F003 (FastAPI + SQLite + `/healthz`) và F004 (upload + QC) đã xong; F005 (pypgx) là bước tiếp theo.
+Đang ở giai đoạn **code**: F003/F004 (app, upload, QC) và F005 (pypgx 1 gene) đã xong; F006 (panel 2 gene) là bước tiếp theo.
 
 - Kế hoạch: [`docs/PLAN.md`](docs/PLAN.md)
 - PRD: [`docs/product/prd.md`](docs/product/prd.md)

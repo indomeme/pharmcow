@@ -151,10 +151,15 @@ Hệ thống phải hiển thị rõ panel đang dùng, dược chất nào đư
 - [x] Error codes + test cho từng case
 - [x] `pixi run check` (18 test)
 
-**Tiếp theo (F005):**
-1. pypgx adapter chạy 1 gene.
-2. Parse `results.zip` → `star.csv`.
-3. Test/smoke với fixture; cập nhật state.
+**F005 — đã xong:**
+- [x] pypgx adapter chạy 1 gene
+- [x] Parse `results.zip` → `star.csv`
+- [x] Smoke test pypgx + parser (21 test)
+
+**Tiếp theo (F006):**
+1. Chạy panel `CYP2D6` + `CYP2C19`.
+2. Gộp `star.csv`, xử lý gene không gọi được.
+3. Benchmark panel; cập nhật state.
 
 ---
 
