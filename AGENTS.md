@@ -113,7 +113,7 @@ data/                  # local only, gitignored
 5. Chạy `./init.sh` (hoặc `pixi run check` khi có) — phải xanh.
 6. Ghi evidence vào `progress.md`: lệnh đã chạy + kết quả.
 7. Cập nhật `feature_list.json` status, `progress.md`, `session-handoff.md`.
-8. Commit theo conventional commits (`feat:`, `fix:`, `docs:`, `test:`, `chore:`).
+8. **Xin phép commit:** tóm tắt file thay đổi + đề xuất conventional message; chờ người dùng đồng ý rõ ràng. Không tự commit/amend/push.
 
 ## 6. Definition of done
 
@@ -124,9 +124,11 @@ Một feature chỉ được coi là xong khi:
 - `./init.sh` / `pixi run check` pass.
 - Docs/contracts cập nhật nếu interface thay đổi.
 - `progress.md` có evidence; `session-handoff.md` có bước tiếp theo.
-- Không có file dữ liệu/secret bị commit.
+- Không có file dữ liệu/secret bị commit; chỉ commit sau khi được duyệt.
 
 ## 7. Guardrails khi dùng tool
+
+- **Tuyệt đối không tự ý commit, amend, rebase, push hoặc tạo tag.** Trước mỗi commit phải hỏi và chỉ thực hiện sau khi người dùng đồng ý rõ ràng; nếu chưa rõ thì hỏi lại.
 
 - Không sửa `docs/PLAN.md`/PRD để hợp thức hóa code sai; nếu scope đổi, ghi rõ lý do + ADR.
 - Không chạy lệnh xóa/format toàn repo khi chưa xác nhận.
