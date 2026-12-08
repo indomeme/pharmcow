@@ -16,6 +16,7 @@
 | [contracts/report-json.md](contracts/report-json.md) | ✅ F002 | Canonical report data cho HTML/PDF |
 | [contracts/database.md](contracts/database.md) | ✅ F002 | Schema runs/samples/reports |
 | [engineering/testing.md](engineering/testing.md) | ✅ F002 | Test pyramid, fixtures, case bắt buộc |
+| [engineering/test-data.md](engineering/test-data.md) | ✅ F004 | Nguồn synthetic/public, subset, license, fixture layout |
 | [engineering/runbook.md](engineering/runbook.md) | ✅ F002 | Setup, chạy app, VCF, lỗi thường gặp |
 | `tasks/` | ⏳ | Mỗi task triển khai một file |
 

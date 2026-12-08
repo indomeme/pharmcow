@@ -18,9 +18,10 @@
 ## Đang làm — F004
 
 1. Panel catalog loader (`src/pharmcow/catalogs/panels.csv`).
-2. Upload VCF + index endpoint.
-3. QC gate: no index, assembly, unphased, missing, sample count, empty.
-4. Error code + tests cho từng case.
+2. Tạo fixture synthetic + ghi nguồn public (xem `docs/engineering/test-data.md`).
+3. Upload VCF + index endpoint.
+4. QC gate: no index, assembly, unphased, missing, sample count, empty.
+5. Error code + tests cho từng case.
 
 ## Tiếp theo
 

@@ -18,6 +18,8 @@ Test đủ để bảo vệ các hợp đồng và case lỗi quan trọng, khô
 
 ## 3. Fixtures
 
+Nguồn dữ liệu chi tiết: [test-data.md](test-data.md).
+
 ```text
 tests/fixtures/
 ├── phased.vcf.gz          # hợp lệ, fully phased, CYP2D6/CYP2C19
