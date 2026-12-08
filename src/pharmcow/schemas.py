@@ -10,3 +10,16 @@ class StarCall:
     diplotype: str
     phenotype: str
     callable: bool
+
+
+@dataclass(frozen=True)
+class DrugRecommendation:
+    drug: str
+    drug_class: str
+    genes: tuple[str, ...]
+    phenotypes: dict[str, str]
+    status: str
+    recommendation: str | None
+    cpic_level: str | None
+    guideline_url: str | None
+    pmid: str | None
